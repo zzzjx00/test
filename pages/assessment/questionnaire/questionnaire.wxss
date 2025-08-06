@@ -1,0 +1,252 @@
+/* pages/assessment/questionnaire/questionnaire.wxss */
+
+.container {
+  padding: 32rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #f7fafc 0%, #edf2f7 100%);
+  position: relative;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 15% 25%, rgba(102, 126, 234, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 85% 75%, rgba(118, 75, 162, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* 加载中样式 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+}
+
+.loading-spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid rgba(102, 126, 234, 0.1);
+  border-top: 6rpx solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  color: #666;
+  font-size: 28rpx;
+}
+
+/* 测评标题和进度 */
+.assessment-header {
+  margin-bottom: 40rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.assessment-title {
+  font-size: 40rpx;
+  font-weight: 800;
+  margin-bottom: 20rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.progress-container {
+  margin-top: 30rpx;
+  position: relative;
+}
+
+progress {
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.progress-text {
+  display: block;
+  text-align: right;
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 10rpx;
+}
+
+/* 测评说明 */
+.assessment-instructions {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  padding: 30rpx;
+  border-radius: 20rpx;
+  margin-bottom: 40rpx;
+  font-size: 28rpx;
+  color: #4a5568;
+  line-height: 1.6;
+  box-shadow: 
+    0 8rpx 32rpx rgba(0, 0, 0, 0.08),
+    0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  border: 1rpx solid rgba(255, 255, 255, 0.8);
+  position: relative;
+  backdrop-filter: blur(10rpx);
+}
+
+.assessment-instructions::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3rpx;
+  background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+  border-radius: 20rpx 20rpx 0 0;
+  opacity: 0.6;
+}
+
+/* 问题样式 */
+.question-container {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  padding: 40rpx;
+  border-radius: 20rpx;
+  box-shadow: 
+    0 12rpx 40rpx rgba(0, 0, 0, 0.08),
+    0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  border: 1rpx solid rgba(255, 255, 255, 0.8);
+  margin-bottom: 40rpx;
+  flex: 1;
+  position: relative;
+  backdrop-filter: blur(10rpx);
+  z-index: 1;
+}
+
+.question-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3rpx;
+  background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+  border-radius: 20rpx 20rpx 0 0;
+  opacity: 0.6;
+}
+
+.question-number {
+  font-size: 24rpx;
+  color: #888;
+  margin-bottom: 20rpx;
+}
+
+.question-text {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 40rpx;
+  line-height: 1.5;
+}
+
+/* 选项样式 */
+.options-container {
+  margin-top: 30rpx;
+}
+
+.option-item {
+  padding: 30rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(145deg, #f7fafc, #edf2f7);
+  margin-bottom: 20rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 4rpx 16rpx rgba(0, 0, 0, 0.06),
+    inset 0 2rpx 4rpx rgba(255, 255, 255, 0.8);
+}
+
+.option-item:active {
+  transform: translateY(2rpx) scale(0.99);
+}
+
+.option-item.selected {
+  background: linear-gradient(145deg, #e6f7ff, #d6f0ff);
+  border-color: #667eea;
+  box-shadow: 
+    0 0 0 2rpx rgba(102, 126, 234, 0.2),
+    0 8rpx 24rpx rgba(102, 126, 234, 0.1);
+}
+
+.option-text {
+  font-size: 30rpx;
+  color: #4a5568;
+}
+
+/* 导航按钮 */
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40rpx;
+  padding-bottom: 30rpx;
+}
+
+.btn-prev, .btn-next {
+  width: 45%;
+  padding: 20rpx 0;
+  font-size: 30rpx;
+  border-radius: 50rpx;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-prev {
+  background: linear-gradient(145deg, #f7fafc, #edf2f7);
+  color: #4a5568;
+  box-shadow: 
+    0 4rpx 16rpx rgba(0, 0, 0, 0.06),
+    inset 0 2rpx 4rpx rgba(255, 255, 255, 0.8);
+}
+
+.btn-next {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  color: white;
+  box-shadow: 
+    0 8rpx 24rpx rgba(102, 126, 234, 0.3),
+    0 4rpx 12rpx rgba(118, 75, 162, 0.2);
+}
+
+.btn-prev::before, .btn-next::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-prev:active::before, .btn-next:active::before {
+  left: 100%;
+}
+
+.btn-prev:active, .btn-next:active {
+  transform: translateY(2rpx) scale(0.98);
+}
+
+.btn-prev[disabled], .btn-next[disabled] {
+  opacity: 0.6;
+  pointer-events: none;
+}

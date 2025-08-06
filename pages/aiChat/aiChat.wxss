@@ -1,0 +1,287 @@
+/* pages/aiChat/aiChat.wxss */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: linear-gradient(180deg, #f7fafc 0%, #edf2f7 100%);
+  padding-bottom: 140rpx;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(102, 126, 234, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(118, 75, 162, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 40rpx 32rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.message {
+  display: flex;
+  margin-bottom: 40rpx;
+  animation: messageSlideIn 0.4s ease-out;
+}
+
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message.user {
+  flex-direction: row-reverse;
+}
+
+.message-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin: 0 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.message-avatar::before {
+  content: '';
+  position: absolute;
+  top: -2rpx;
+  left: -2rpx;
+  right: -2rpx;
+  bottom: -2rpx;
+  border-radius: 26rpx;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  z-index: -1;
+}
+
+.message-avatar image {
+  width: 100%;
+  height: 100%;
+  border-radius: 22rpx;
+}
+
+.message-content {
+  max-width: 75%;
+}
+
+.message-bubble {
+  padding: 32rpx;
+  border-radius: 28rpx;
+  font-size: 30rpx;
+  line-height: 1.6;
+  word-break: break-all;
+  position: relative;
+  backdrop-filter: blur(10rpx);
+}
+
+.message.ai .message-bubble {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  color: #1a202c;
+  border-top-left-radius: 8rpx;
+  box-shadow: 
+    0 8rpx 32rpx rgba(0, 0, 0, 0.08),
+    0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  border: 1rpx solid rgba(255, 255, 255, 0.8);
+}
+
+.message.ai .message-bubble::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2rpx;
+  background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+  opacity: 0.3;
+}
+
+.message.user .message-bubble {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  color: #ffffff;
+  border-top-right-radius: 8rpx;
+  box-shadow: 
+    0 8rpx 32rpx rgba(102, 126, 234, 0.3),
+    0 4rpx 16rpx rgba(118, 75, 162, 0.2);
+}
+
+.message-actions {
+  margin-top: 10rpx;
+}
+
+.btn-play-voice {
+  display: inline-flex;
+  align-items: center;
+  background-color: transparent;
+  border: 1rpx solid #ddd;
+  border-radius: 30rpx;
+  padding: 10rpx 20rpx;
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1;
+}
+
+.play-icon {
+  margin-right: 5rpx;
+}
+
+.message-time {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+
+.message.user .message-time {
+  text-align: right;
+}
+
+.chat-input-area {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: 32rpx;
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  border-top: 2rpx solid transparent;
+  background-clip: padding-box;
+  box-shadow: 
+    0 -8rpx 32rpx rgba(0, 0, 0, 0.08),
+    0 -2rpx 8rpx rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(20rpx);
+  z-index: 100;
+}
+
+.chat-input-area::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2rpx;
+  background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+  opacity: 0.3;
+}
+
+.voice-button {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(145deg, #f7fafc, #edf2f7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  box-shadow: 
+    0 4rpx 16rpx rgba(0, 0, 0, 0.06),
+    inset 0 2rpx 4rpx rgba(255, 255, 255, 0.8);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.voice-button:active {
+  transform: scale(0.95);
+}
+
+.voice-button.recording {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  color: #ffffff;
+  box-shadow: 
+    0 8rpx 24rpx rgba(102, 126, 234, 0.3),
+    0 4rpx 12rpx rgba(118, 75, 162, 0.2);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.voice-icon {
+  font-size: 40rpx;
+}
+
+.message-input {
+  flex: 1;
+  height: 88rpx;
+  background: linear-gradient(145deg, #f7fafc, #edf2f7);
+  border-radius: 22rpx;
+  padding: 0 32rpx;
+  font-size: 30rpx;
+  border: 2rpx solid transparent;
+  box-shadow: 
+    inset 0 2rpx 8rpx rgba(0, 0, 0, 0.04),
+    0 2rpx 4rpx rgba(255, 255, 255, 0.8);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.message-input:focus {
+  background: #ffffff;
+  border: 2rpx solid transparent;
+  background-clip: padding-box;
+  box-shadow: 
+    0 0 0 2rpx rgba(102, 126, 234, 0.2),
+    0 8rpx 24rpx rgba(102, 126, 234, 0.1);
+  transform: translateY(-2rpx);
+}
+
+.send-button {
+  width: 128rpx;
+  height: 88rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  color: #ffffff;
+  border-radius: 22rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 24rpx;
+  padding: 0;
+  box-shadow: 
+    0 8rpx 24rpx rgba(102, 126, 234, 0.3),
+    0 4rpx 12rpx rgba(118, 75, 162, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.send-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.send-button:active::before {
+  left: 100%;
+}
+
+.send-button:active {
+  transform: translateY(2rpx) scale(0.98);
+  box-shadow: 
+    0 4rpx 16rpx rgba(102, 126, 234, 0.2),
+    0 2rpx 8rpx rgba(118, 75, 162, 0.15);
+}

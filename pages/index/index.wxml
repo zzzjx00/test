@@ -1,0 +1,87 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 欢迎横幅 -->
+  <view class="welcome-banner">
+    <view class="welcome-text">
+      <text class="greeting">您好，{{userInfo.nickName || '用户'}}</text>
+      <text class="date">{{currentDate}}</text>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="section-title">快捷操作</view>
+  <view class="quick-actions">
+    <view class="action-card" bindtap="goToAiChat">
+      <view class="action-icon chat-icon">💬</view>
+      <view class="action-info">
+        <text class="action-title">AI陪伴对话</text>
+        <text class="action-desc">与AI助手进行日常交流</text>
+      </view>
+    </view>
+    
+    <view class="action-card" bindtap="goToAssessment">
+      <view class="action-icon assessment-icon">📋</view>
+      <view class="action-info">
+        <text class="action-title">心理测评</text>
+        <text class="action-desc">评估您的心理健康状态</text>
+      </view>
+    </view>
+    
+    <view class="action-card" bindtap="goToHealthRisk">
+      <view class="action-icon health-icon">🩺</view>
+      <view class="action-info">
+        <text class="action-title">健康风险评估</text>
+        <text class="action-desc">上传报告获取健康建议</text>
+      </view>
+    </view>
+    
+    <view class="action-card" bindtap="goToTasks">
+      <view class="action-icon task-icon">📝</view>
+      <view class="action-info">
+        <text class="action-title">待办任务</text>
+        <text class="action-desc">查看社区推送的任务</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 健康状态 -->
+  <view class="section-title">健康状态</view>
+  <view class="health-status">
+    <view class="status-icon {{healthStatus.status}}">
+      <block wx:if="{{healthStatus.status === 'normal'}}">😊</block>
+      <block wx:elif="{{healthStatus.status === 'warning'}}">😐</block>
+      <block wx:else>😟</block>
+    </view>
+    <view class="status-info">
+      <text class="status-text">{{healthStatus.text}}</text>
+      <text class="status-date">上次测评时间: {{healthStatus.lastAssessmentDate}}</text>
+    </view>
+  </view>
+
+  <!-- 最近消息 -->
+  <view class="section-title">最近消息</view>
+  <view class="recent-messages">
+    <block wx:if="{{recentMessages.length > 0}}">
+      <view class="message-item" wx:for="{{recentMessages}}" wx:key="id" bindtap="goToMessageDetail" data-id="{{item.id}}">
+        <view class="message-icon {{item.type}}">
+          <block wx:if="{{item.type === 'notification'}}">📢</block>
+          <block wx:elif="{{item.type === 'task'}}">🔔</block>
+          <block wx:elif="{{item.type === 'intervention'}}">💊</block>
+        </view>
+        <view class="message-content">
+          <text class="message-title">{{item.title}}</text>
+          <text class="message-text">{{item.content}}</text>
+          <view class="message-actions">
+            <button class="btn-play-voice" catchtap="playVoice" data-id="{{item.id}}">
+              <text class="play-icon">🔊</text> 播放语音
+            </button>
+          </view>
+          <text class="message-time">{{item.time}}</text>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="no-message">
+      <text>暂无消息</text>
+    </view>
+  </view>
+</view>

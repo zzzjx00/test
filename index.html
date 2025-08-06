@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陪伴式心理干预小程序</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航栏 -->
+        <header class="header">
+            <h1>心灵陪伴</h1>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </header>
+
+        <!-- 侧边导航菜单 -->
+        <nav class="side-nav" id="sideNav">
+            <div class="user-info">
+                <div class="avatar">
+                    <img src="https://via.placeholder.com/80" alt="用户头像">
+                </div>
+                <p class="username">未登录</p>
+            </div>
+            <ul class="nav-list">
+                <li class="nav-item active" data-page="home"><span class="icon">🏠</span> 首页</li>
+                <li class="nav-item" data-page="ai-chat"><span class="icon">💬</span> AI陪伴对话</li>
+                <li class="nav-item" data-page="assessment"><span class="icon">📋</span> 心理测评</li>
+                <li class="nav-item" data-page="health-risk"><span class="icon">🩺</span> 健康风险评估</li>
+                <li class="nav-item" data-page="tasks"><span class="icon">📝</span> 待办任务</li>
+                <li class="nav-item" data-page="messages"><span class="icon">📨</span> 消息中心</li>
+                <li class="nav-item" data-page="profile"><span class="icon">👤</span> 个人中心</li>
+            </ul>
+            <div class="nav-footer">
+                <button id="logoutBtn" class="btn-logout">退出登录</button>
+            </div>
+        </nav>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <!-- 登录页面 -->
+            <div class="page" id="login-page">
+                <div class="login-container">
+                    <h2>欢迎使用心灵陪伴</h2>
+                    <p class="subtitle">陪伴式心理干预小程序</p>
+                    <div class="login-form">
+                        <div class="form-group">
+                            <label for="phone">手机号码</label>
+                            <input type="tel" id="phone" placeholder="请输入手机号码">
+                        </div>
+                        <div class="form-group">
+                            <label for="verificationCode">验证码</label>
+                            <div class="verification-code-container">
+                                <input type="text" id="verificationCode" placeholder="请输入验证码">
+                                <button id="getCodeBtn" class="btn-get-code">获取验证码</button>
+                            </div>
+                        </div>
+                        <button id="loginBtn" class="btn-login">登录</button>
+                        <div class="wechat-login">
+                            <p>或者</p>
+                            <button id="wechatLoginBtn" class="btn-wechat">
+                                <span class="icon">📱</span> 微信一键登录
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 首页 -->
+            <div class="page hidden" id="home-page">
+                <div class="welcome-banner">
+                    <h2>您好，<span id="userName">用户</span></h2>
+                    <p>今天是 <span id="currentDate"></span></p>
+                </div>
+                <div class="quick-actions">
+                    <div class="action-card" data-page="ai-chat">
+                        <div class="icon">💬</div>
+                        <h3>AI陪伴对话</h3>
+                        <p>与AI助手进行日常交流</p>
+                    </div>
+                    <div class="action-card" data-page="assessment">
+                        <div class="icon">📋</div>
+                        <h3>心理测评</h3>
+                        <p>评估您的心理健康状态</p>
+                    </div>
+                    <div class="action-card" data-page="health-risk">
+                        <div class="icon">🩺</div>
+                        <h3>健康风险评估</h3>
+                        <p>上传报告获取健康建议</p>
+                    </div>
+                    <div class="action-card" data-page="tasks">
+                        <div class="icon">📝</div>
+                        <h3>待办任务</h3>
+                        <p>查看社区推送的任务</p>
+                    </div>
+                </div>
+                <div class="health-status">
+                    <h3>健康状态</h3>
+                    <div class="status-card">
+                        <div class="status-icon normal">😊</div>
+                        <div class="status-info">
+                            <h4>心理状态良好</h4>
+                            <p>上次测评时间: 2023-06-15</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="recent-messages">
+                    <h3>最近消息</h3>
+                    <div class="message-list">
+                        <div class="message-item">
+                            <div class="message-icon">📢</div>
+                            <div class="message-content">
+                                <h4>社区通知</h4>
+                                <p>本周六上午10点将举行心理健康讲座</p>
+                                <span class="message-time">今天 09:30</span>
+                            </div>
+                        </div>
+                        <div class="message-item">
+                            <div class="message-icon">🔔</div>
+                            <div class="message-content">
+                                <h4>任务提醒</h4>
+                                <p>请完成每日情绪记录</p>
+                                <span class="message-time">昨天 15:45</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI陪伴对话页面 -->
+            <div class="page hidden" id="ai-chat-page">
+                <div class="page-header">
+                    <h2>AI陪伴对话</h2>
+                </div>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message ai">
+                            <div class="message-avatar">
+                                <img src="https://via.placeholder.com/40" alt="AI头像">
+                            </div>
+                            <div class="message-bubble">
+                                <p>您好！我是您的AI陪伴助手，很高兴能和您聊天。今天您想聊些什么呢？</p>
+                                <div class="message-actions">
+                                    <button class="btn-play-voice">
+                                        <span class="icon">🔊</span> 播放语音
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <button class="btn-voice-input">
+                            <span class="icon">🎤</span>
+                        </button>
+                        <input type="text" id="messageInput" placeholder="请输入消息或点击麦克风语音输入">
+                        <button id="sendMessageBtn">发送</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 心理测评页面 -->
+            <div class="page hidden" id="assessment-page">
+                <div class="page-header">
+                    <h2>心理测评</h2>
+                </div>
+                <div class="assessment-container">
+                    <div class="assessment-intro">
+                        <h3>心理健康自测量表</h3>
+                        <p>通过以下量表测试，了解您当前的心理健康状态。测试结果仅供参考，如有疑问请咨询专业人士。</p>
+                    </div>
+                    <div class="assessment-list">
+                        <div class="assessment-card">
+                            <h4>老年抑郁量表 (GDS)</h4>
+                            <p>评估老年人抑郁症状的专业量表</p>
+                            <p class="assessment-time">预计用时: 5-10分钟</p>
+                            <button class="btn-start-assessment">开始测评</button>
+                        </div>
+                        <div class="assessment-card">
+                            <h4>老年焦虑量表 (GAI)</h4>
+                            <p>评估老年人焦虑症状的专业量表</p>
+                            <p class="assessment-time">预计用时: 5-10分钟</p>
+                            <button class="btn-start-assessment">开始测评</button>
+                        </div>
+                        <div class="assessment-card">
+                            <h4>生活质量量表 (WHOQOL-BREF)</h4>
+                            <p>评估生活质量的世界卫生组织量表</p>
+                            <p class="assessment-time">预计用时: 10-15分钟</p>
+                            <button class="btn-start-assessment">开始测评</button>
+                        </div>
+                    </div>
+                    <div class="assessment-history">
+                        <h3>历史测评记录</h3>
+                        <div class="history-list">
+                            <div class="history-item">
+                                <div class="history-info">
+                                    <h4>老年抑郁量表 (GDS)</h4>
+                                    <p>测评时间: 2023-06-15</p>
+                                    <p>结果: 正常范围</p>
+                                </div>
+                                <button class="btn-view-detail">查看详情</button>
+                            </div>
+                            <div class="history-item">
+                                <div class="history-info">
+                                    <h4>老年焦虑量表 (GAI)</h4>
+                                    <p>测评时间: 2023-05-20</p>
+                                    <p>结果: 轻度焦虑</p>
+                                </div>
+                                <button class="btn-view-detail">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 健康风险评估页面 -->
+            <div class="page hidden" id="health-risk-page">
+                <div class="page-header">
+                    <h2>健康风险评估</h2>
+                </div>
+                <div class="health-risk-container">
+                    <div class="upload-section">
+                        <h3>上传健康检查报告</h3>
+                        <p>上传您的健康检查报告，AI将为您分析潜在的健康风险并提供个性化建议</p>
+                        <div class="upload-area" id="uploadArea">
+                            <span class="icon">📄</span>
+                            <p>点击或拖拽文件到此处上传</p>
+                            <p class="upload-tip">支持PDF、JPG、PNG格式</p>
+                        </div>
+                        <input type="file" id="fileUpload" hidden>
+                        <button class="btn-upload" id="uploadBtn">选择文件</button>
+                    </div>
+                    <div class="risk-assessment-history">
+                        <h3>历史评估记录</h3>
+                        <div class="history-list">
+                            <div class="history-item">
+                                <div class="history-info">
+                                    <h4>健康风险评估报告</h4>
+                                    <p>评估时间: 2023-06-10</p>
+                                    <p>风险等级: 低风险</p>
+                                </div>
+                                <button class="btn-view-detail">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 待办任务页面 -->
+            <div class="page hidden" id="tasks-page">
+                <div class="page-header">
+                    <h2>待办任务</h2>
+                </div>
+                <div class="tasks-container">
+                    <div class="tasks-filter">
+                        <button class="filter-btn active" data-filter="all">全部</button>
+                        <button class="filter-btn" data-filter="pending">待完成</button>
+                        <button class="filter-btn" data-filter="completed">已完成</button>
+                    </div>
+                    <div class="tasks-list">
+                        <div class="task-item pending">
+                            <div class="task-status"></div>
+                            <div class="task-content">
+                                <h4>完成每日情绪记录</h4>
+                                <p>记录今天的情绪状态和活动</p>
+                                <p class="task-time">截止时间: 今天 23:59</p>
+                            </div>
+                            <button class="btn-complete-task">完成</button>
+                        </div>
+                        <div class="task-item pending">
+                            <div class="task-status"></div>
+                            <div class="task-content">
+                                <h4>参加线上心理健康讲座</h4>
+                                <p>主题: 如何保持积极心态</p>
+                                <p class="task-time">时间: 2023-06-20 10:00</p>
+                            </div>
+                            <button class="btn-complete-task">参加</button>
+                        </div>
+                        <div class="task-item completed">
+                            <div class="task-status completed"></div>
+                            <div class="task-content">
+                                <h4>完成心理健康自测</h4>
+                                <p>老年抑郁量表 (GDS)</p>
+                                <p class="task-time">已完成: 2023-06-15</p>
+                            </div>
+                            <button class="btn-view-detail">查看</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 消息中心页面 -->
+            <div class="page hidden" id="messages-page">
+                <div class="page-header">
+                    <h2>消息中心</h2>
+                </div>
+                <div class="messages-container">
+                    <div class="messages-filter">
+                        <button class="filter-btn active" data-filter="all">全部</button>
+                        <button class="filter-btn" data-filter="notification">通知</button>
+                        <button class="filter-btn" data-filter="intervention">干预方案</button>
+                    </div>
+                    <div class="messages-list">
+                        <div class="message-item notification">
+                            <div class="message-icon">📢</div>
+                            <div class="message-content">
+                                <h4>社区通知</h4>
+                                <p>本周六上午10点将举行心理健康讲座，地点：社区活动中心</p>
+                                <div class="message-actions">
+                                    <button class="btn-play-voice">
+                                        <span class="icon">🔊</span> 播放语音
+                                    </button>
+                                </div>
+                                <span class="message-time">今天 09:30</span>
+                            </div>
+                        </div>
+                        <div class="message-item intervention">
+                            <div class="message-icon">💊</div>
+                            <div class="message-content">
+                                <h4>心理干预方案</h4>
+                                <p>根据您的测评结果，我们为您制定了一套放松训练方案，建议每天进行15分钟的深呼吸练习...</p>
+                                <div class="message-actions">
+                                    <button class="btn-play-voice">
+                                        <span class="icon">🔊</span> 播放语音
+                                    </button>
+                                    <button class="btn-view-detail">查看详情</button>
+                                </div>
+                                <span class="message-time">昨天 14:20</span>
+                            </div>
+                        </div>
+                        <div class="message-item notification">
+                            <div class="message-icon">🔔</div>
+                            <div class="message-content">
+                                <h4>任务提醒</h4>
+                                <p>请完成每日情绪记录</p>
+                                <div class="message-actions">
+                                    <button class="btn-play-voice">
+                                        <span class="icon">🔊</span> 播放语音
+                                    </button>
+                                </div>
+                                <span class="message-time">昨天 15:45</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 个人中心页面 -->
+            <div class="page hidden" id="profile-page">
+                <div class="page-header">
+                    <h2>个人中心</h2>
+                </div>
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <img src="https://via.placeholder.com/100" alt="用户头像">
+                            <div class="edit-avatar">
+                                <span class="icon">📷</span>
+                            </div>
+                        </div>
+                        <div class="profile-name">
+                            <h3 id="profileName">张三</h3>
+                            <p class="profile-community">所属社区: 阳光社区</p>
+                        </div>
+                    </div>
+                    <div class="profile-info">
+                        <h3>基本信息</h3>
+                        <div class="info-form">
+                            <div class="form-group">
+                                <label for="profileFullName">姓名</label>
+                                <input type="text" id="profileFullName" value="张三">
+                            </div>
+                            <div class="form-group">
+                                <label for="profileGender">性别</label>
+                                <select id="profileGender">
+                                    <option value="male">男</option>
+                                    <option value="female">女</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileAge">年龄</label>
+                                <input type="number" id="profileAge" value="65">
+                            </div>
+                            <div class="form-group">
+                                <label for="profilePhone">手机号码</label>
+                                <input type="tel" id="profilePhone" value="138****1234">
+                            </div>
+                            <div class="form-group">
+                                <label for="profileEmergencyContact">紧急联系人</label>
+                                <input type="text" id="profileEmergencyContact" value="李四">
+                            </div>
+                            <div class="form-group">
+                                <label for="profileEmergencyPhone">紧急联系电话</label>
+                                <input type="tel" id="profileEmergencyPhone" value="139****5678">
+                            </div>
+                            <div class="form-group">
+                                <label for="profileCommunity">所属社区</label>
+                                <input type="text" id="profileCommunity" value="阳光社区">
+                            </div>
+                            <div class="form-group">
+                                <label for="profileAddress">详细地址</label>
+                                <input type="text" id="profileAddress" value="阳光社区1号楼2单元303室">
+                            </div>
+                        </div>
+                        <button class="btn-save-profile">保存修改</button>
+                    </div>
+                    <div class="profile-risk">
+                        <h3>风险等级</h3>
+                        <div class="risk-level">
+                            <div class="risk-indicator low">
+                                <span class="risk-text">低风险</span>
+                            </div>
+                            <p class="risk-update-time">更新时间: 2023-06-15</p>
+                        </div>
+                    </div>
+                    <div class="profile-settings">
+                        <h3>设置</h3>
+                        <div class="settings-list">
+                            <div class="settings-item">
+                                <div class="settings-label">
+                                    <span class="icon">🔔</span>
+                                    <span>消息通知</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-item">
+                                <div class="settings-label">
+                                    <span class="icon">🔊</span>
+                                    <span>语音播报</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-item">
+                                <div class="settings-label">
+                                    <span class="icon">🔒</span>
+                                    <span>信息授权共享</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

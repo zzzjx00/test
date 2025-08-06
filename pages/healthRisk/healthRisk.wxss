@@ -1,0 +1,274 @@
+/* pages/healthRisk/healthRisk.wxss */
+.container {
+  padding: 32rpx;
+  background: linear-gradient(180deg, #f7fafc 0%, #edf2f7 100%);
+  min-height: 100vh;
+  position: relative;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(72, 187, 120, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(237, 137, 54, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.card {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: 28rpx;
+  padding: 40rpx;
+  box-shadow: 
+    0 12rpx 40rpx rgba(0, 0, 0, 0.08),
+    0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  border: 1rpx solid rgba(255, 255, 255, 0.8);
+  margin-bottom: 32rpx;
+  position: relative;
+  backdrop-filter: blur(10rpx);
+  z-index: 1;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3rpx;
+  background: linear-gradient(90deg, #48bb78, #ed8936, #f56565);
+  border-radius: 28rpx 28rpx 0 0;
+  opacity: 0.6;
+}
+
+.section-title {
+  font-size: 40rpx;
+  font-weight: 800;
+  margin-bottom: 20rpx;
+  background: linear-gradient(135deg, #2d3748, #4a5568);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8rpx;
+  left: 0;
+  width: 80rpx;
+  height: 4rpx;
+  background: linear-gradient(135deg, #48bb78, #ed8936);
+  border-radius: 2rpx;
+}
+
+.section-desc {
+  font-size: 32rpx;
+  color: #4a5568;
+  margin-bottom: 40rpx;
+  line-height: 1.7;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.upload-area {
+  border: 2rpx dashed #ddd;
+  border-radius: 15rpx;
+  padding: 60rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30rpx;
+}
+
+.upload-icon {
+  font-size: 80rpx;
+  color: #999;
+  margin-bottom: 20rpx;
+}
+
+.upload-text {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.upload-tip {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.uploaded-files {
+  margin-top: 30rpx;
+}
+
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #f9f9f9;
+  border-radius: 10rpx;
+  margin-bottom: 15rpx;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.file-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+  color: #667eea;
+}
+
+.file-name {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 5rpx;
+  word-break: break-all;
+}
+
+.file-size {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.file-actions {
+  display: flex;
+  align-items: center;
+}
+
+.file-progress {
+  width: 200rpx;
+  margin-right: 20rpx;
+}
+
+.progress-text {
+  font-size: 24rpx;
+  color: #999;
+  text-align: right;
+  margin-top: 5rpx;
+}
+
+.file-status {
+  font-size: 24rpx;
+  color: #48bb78;
+  margin-right: 20rpx;
+}
+
+.file-delete {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background-color: #f56565;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+  color: #333;
+}
+
+.history-date {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+.risk-level {
+  display: flex;
+  align-items: center;
+}
+
+.risk-label {
+  font-size: 26rpx;
+  color: #666;
+  margin-right: 10rpx;
+}
+
+.risk-value {
+  font-size: 26rpx;
+  font-weight: bold;
+}
+
+.risk-value.low {
+  color: #48bb78;
+}
+
+.risk-value.medium {
+  color: #ed8936;
+}
+
+.risk-value.high {
+  color: #f56565;
+}
+
+.history-action {
+  color: #999;
+}
+
+.icon-arrow {
+  font-size: 32rpx;
+}
+
+.no-history {
+  padding: 40rpx 0;
+  text-align: center;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.health-tips {
+  margin-top: 30rpx;
+}
+
+.tips-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  color: #333;
+}
+
+.tip-item {
+  display: flex;
+  margin-bottom: 15rpx;
+}
+
+.tip-icon {
+  font-size: 32rpx;
+  margin-right: 15rpx;
+}
+
+.tip-text {
+  font-size: 28rpx;
+  color: #666;
+  flex: 1;
+  line-height: 1.5;
+}

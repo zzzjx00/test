@@ -1,0 +1,54 @@
+<!--pages/messages/messages.wxml-->
+<view class="container">
+  <!-- 过滤器 -->
+  <view class="filter-tabs">
+    <view class="filter-tab {{currentFilter === 'all' ? 'active' : ''}}" bindtap="changeFilter" data-filter="all">全部</view>
+    <view class="filter-tab {{currentFilter === 'notification' ? 'active' : ''}}" bindtap="changeFilter" data-filter="notification">通知</view>
+    <view class="filter-tab {{currentFilter === 'intervention' ? 'active' : ''}}" bindtap="changeFilter" data-filter="intervention">干预方案</view>
+  </view>
+
+  <!-- 消息列表 -->
+  <view class="message-list">
+    <block wx:if="{{filteredMessages.length > 0}}">
+      <view class="message-item card" wx:for="{{filteredMessages}}" wx:key="id" bindtap="viewMessageDetail" data-id="{{item.id}}">
+        <view class="message-icon {{item.type}}">
+          <block wx:if="{{item.type === 'notification'}}">📢</block>
+          <block wx:elif="{{item.type === 'intervention'}}">💊</block>
+        </view>
+        <view class="message-content">
+          <view class="message-title">{{item.title}}</view>
+          <view class="message-text">{{item.content}}</view>
+          <view class="message-actions" wx:if="{{item.hasVoice}}">
+            <button class="btn-play-voice" catchtap="playVoice" data-id="{{item.id}}">
+              <text class="play-icon">🔊</text> 播放语音
+            </button>
+          </view>
+          <view class="message-time">{{item.time}}</view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="no-messages">
+      <view class="no-messages-icon">📨</view>
+      <view class="no-messages-text">暂无{{currentFilter === 'notification' ? '通知' : currentFilter === 'intervention' ? '干预方案' : ''}}消息</view>
+    </view>
+  </view>
+
+  <!-- 消息提示 -->
+  <view class="message-tips card">
+    <view class="tips-title">消息提示</view>
+    <view class="tips-content">
+      <view class="tip-item">
+        <view class="tip-icon">💡</view>
+        <view class="tip-text">通知类消息包含社区活动和任务提醒</view>
+      </view>
+      <view class="tip-item">
+        <view class="tip-icon">💡</view>
+        <view class="tip-text">干预方案是根据您的心理测评结果定制的专业建议</view>
+      </view>
+      <view class="tip-item">
+        <view class="tip-icon">💡</view>
+        <view class="tip-text">点击消息可查看详情，语音播报功能方便您随时收听</view>
+      </view>
+    </view>
+  </view>
+</view>

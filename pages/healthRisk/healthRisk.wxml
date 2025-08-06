@@ -1,0 +1,78 @@
+<!--pages/healthRisk/healthRisk.wxml-->
+<view class="container">
+  <!-- 上传区域 -->
+  <view class="upload-section card">
+    <view class="section-title">上传健康检查报告</view>
+    <view class="section-desc">上传您的健康检查报告，AI将为您分析潜在的健康风险并提供个性化建议</view>
+    
+    <view class="upload-area" bindtap="chooseFile">
+      <view class="upload-icon">📄</view>
+      <view class="upload-text">点击或拖拽文件到此处上传</view>
+      <view class="upload-tip">支持JPG、PNG格式</view>
+    </view>
+    
+    <!-- 已上传文件列表 -->
+    <view class="uploaded-files" wx:if="{{uploadedFiles.length > 0}}">
+      <view class="file-item" wx:for="{{uploadedFiles}}" wx:key="id">
+        <view class="file-info" bindtap="previewImage" data-path="{{item.path}}">
+          <view class="file-icon">📄</view>
+          <view class="file-details">
+            <view class="file-name">{{item.name}}</view>
+            <view class="file-size">{{item.sizeKB}} KB</view>
+          </view>
+        </view>
+        
+        <view class="file-actions">
+          <view class="file-progress" wx:if="{{item.uploading}}">
+            <progress percent="{{item.progress}}" stroke-width="3" activeColor="#667eea" backgroundColor="#eee" />
+            <view class="progress-text">{{item.progress}}%</view>
+          </view>
+          <view class="file-status" wx:else>已上传</view>
+          <view class="file-delete" bindtap="deleteFile" data-id="{{item.id}}">×</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史评估记录 -->
+  <view class="section-title">历史评估记录</view>
+  <view class="history-list card">
+    <block wx:if="{{historyList.length > 0}}">
+      <view class="history-item" wx:for="{{historyList}}" wx:key="id" bindtap="viewAssessmentDetail" data-id="{{item.id}}">
+        <view class="history-info">
+          <view class="history-title">{{item.title}}</view>
+          <view class="history-date">评估时间: {{item.date}}</view>
+          <view class="risk-level">
+            <text class="risk-label">风险等级:</text>
+            <text class="risk-value {{item.riskLevel}}">{{item.riskText}}</text>
+          </view>
+        </view>
+        <view class="history-action">
+          <text class="icon-arrow">></text>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="no-history">
+      <text>暂无评估记录</text>
+    </view>
+  </view>
+  
+  <!-- 健康提示 -->
+  <view class="health-tips card">
+    <view class="tips-title">健康小贴士</view>
+    <view class="tips-content">
+      <view class="tip-item">
+        <view class="tip-icon">💡</view>
+        <view class="tip-text">定期进行心理健康评估，有助于及早发现潜在问题</view>
+      </view>
+      <view class="tip-item">
+        <view class="tip-icon">💡</view>
+        <view class="tip-text">保持良好的生活习惯，规律作息，适当运动</view>
+      </view>
+      <view class="tip-item">
+        <view class="tip-icon">💡</view>
+        <view class="tip-text">多与家人朋友交流，保持积极乐观的心态</view>
+      </view>
+    </view>
+  </view>
+</view>

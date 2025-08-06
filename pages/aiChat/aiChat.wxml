@@ -1,0 +1,33 @@
+<!--pages/aiChat/aiChat.wxml-->
+<view class="container" id="chat-container">
+  <!-- 聊天消息列表 -->
+  <scroll-view scroll-y class="chat-messages">
+    <block wx:for="{{messages}}" wx:key="id">
+      <view class="message {{item.type}}">
+        <view class="message-avatar">
+          <image src="{{item.type === 'ai' ? '/images/ai_avatar.png' : '/images/user_avatar.png'}}" mode="aspectFill"></image>
+        </view>
+        <view class="message-content">
+          <view class="message-bubble">
+            <text>{{item.content}}</text>
+          </view>
+          <view class="message-actions" wx:if="{{item.type === 'ai'}}">
+            <button class="btn-play-voice" bindtap="playVoice" data-id="{{item.id}}">
+              <text class="play-icon">🔊</text> 播放语音
+            </button>
+          </view>
+          <text class="message-time">{{item.time}}</text>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <!-- 输入区域 -->
+  <view class="chat-input-area">
+    <view class="voice-button {{isRecording ? 'recording' : ''}}" bindtouchstart="startVoiceInput" bindtouchend="stopVoiceInput">
+      <text class="voice-icon">🎤</text>
+    </view>
+    <input class="message-input" type="text" placeholder="请输入消息或按住麦克风语音输入" value="{{inputValue}}" bindinput="inputMessage" confirm-type="send" bindconfirm="sendMessage"></input>
+    <button class="send-button" bindtap="sendMessage">发送</button>
+  </view>
+</view>

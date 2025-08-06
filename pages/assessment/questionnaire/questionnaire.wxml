@@ -1,0 +1,52 @@
+<!--pages/assessment/questionnaire/questionnaire.wxml-->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:else>
+    <!-- 测评标题和进度 -->
+    <view class="assessment-header">
+      <view class="assessment-title">{{assessment.title}}</view>
+      <view class="progress-container">
+        <progress percent="{{progress}}" stroke-width="3" activeColor="#4CAF50" backgroundColor="#E0E0E0" />
+        <text class="progress-text">{{currentQuestionIndex + 1}}/{{assessment.questions}}</text>
+      </view>
+    </view>
+
+    <!-- 测评说明 -->
+    <view class="assessment-instructions" wx:if="{{currentQuestionIndex === 0}}">
+      <text>{{assessment.instructions}}</text>
+    </view>
+
+    <!-- 问题 -->
+    <view class="question-container">
+      <view class="question-number">问题 {{currentQuestionIndex + 1}}</view>
+      <view class="question-text">{{assessment.questionList[currentQuestionIndex].text}}</view>
+      
+      <!-- 选项 -->
+      <view class="options-container">
+        <view 
+          class="option-item {{answers[currentQuestionIndex] === option.value ? 'selected' : ''}}" 
+          wx:for="{{assessment.options}}" 
+          wx:for-item="option" 
+          wx:key="value"
+          bindtap="selectAnswer"
+          data-value="{{option.value}}"
+        >
+          <text class="option-text">{{option.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 导航按钮 -->
+    <view class="nav-buttons">
+      <button class="btn-prev" bindtap="prevQuestion" disabled="{{currentQuestionIndex === 0}}">上一题</button>
+      <button class="btn-next" bindtap="nextQuestion" disabled="{{answers[currentQuestionIndex] === null || submitting}}">
+        {{currentQuestionIndex === assessment.questions - 1 ? '提交' : '下一题'}}
+      </button>
+    </view>
+  </block>
+</view>

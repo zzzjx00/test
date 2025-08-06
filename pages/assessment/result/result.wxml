@@ -1,0 +1,81 @@
+<!--pages/assessment/result/result.wxml-->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:else>
+    <!-- 结果标题 -->
+    <view class="result-header">
+      <view class="result-title">{{result.assessmentTitle}}</view>
+      <view class="result-date">测评日期: {{result.date}}</view>
+    </view>
+
+    <!-- 结果卡片 -->
+    <view class="result-card">
+      <view class="result-level {{result.level === '正常范围' || result.level === '良好生活质量' ? 'normal' : (result.level === '轻度抑郁' || result.level === '轻度焦虑' || result.level === '中等生活质量' ? 'warning' : 'danger')}}">
+        {{result.level}}
+      </view>
+      
+      <view class="result-score">
+        <text class="score-label">得分:</text>
+        <text class="score-value">{{result.score}}/{{result.maxScore}}</text>
+      </view>
+      
+      <view class="result-description">
+        {{result.description}}
+      </view>
+
+      <!-- 领域得分 (仅WHOQOL-BREF) -->
+      <block wx:if="{{result.domainScores}}">
+        <view class="domain-scores">
+          <view class="domain-title">各领域得分</view>
+          <view class="domain-list">
+            <view class="domain-item" wx:for="{{result.domainScores}}" wx:key="name">
+              <text class="domain-name">{{item.name}}</text>
+              <view class="domain-score-bar">
+                <view class="domain-score-fill" style="width: {{item.score}}%;"></view>
+                <text class="domain-score-text">{{item.score}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 详细答案 -->
+    <view class="detail-section">
+      <view class="detail-header" bindtap="toggleDetail">
+        <text>查看详细答案</text>
+        <text class="toggle-icon">{{showDetail ? '▲' : '▼'}}</text>
+      </view>
+      
+      <view class="detail-content" wx:if="{{showDetail}}">
+        <view class="answer-item" wx:for="{{result.questions}}" wx:key="id">
+          <view class="answer-question">{{index + 1}}. {{item.text}}</view>
+          <view class="answer-value">
+            您的回答: 
+            <text class="answer-selected">
+              {{result.assessmentId === 3 ? 
+                (result.answers[index] === 1 ? '非常不满意/非常差/完全不' : 
+                 result.answers[index] === 2 ? '不满意/差/有点不' :
+                 result.answers[index] === 3 ? '一般/一般/中等程度' :
+                 result.answers[index] === 4 ? '满意/好/比较' : '非常满意/非常好/完全') : 
+                (result.answers[index] === 1 ? '是/同意' : '否/不同意')
+              }}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="btn-action btn-back" bindtap="backToList">返回列表</button>
+      <button class="btn-action btn-share" bindtap="shareResult">分享结果</button>
+      <button class="btn-action btn-consult" bindtap="consultExpert">咨询专家</button>
+    </view>
+  </block>
+</view>
