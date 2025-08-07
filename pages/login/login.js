@@ -6,11 +6,93 @@ Page({
     phone: '',
     verificationCode: '',
     countdown: 0,
-    isGettingCode: false
+    isGettingCode: false,
+    animationData: {},
+    logoAnimationData: {},
+    buttonAnimationData: {},
+    inputFocus: {
+      phone: false,
+      code: false
+    }
   },
 
   onLoad: function (options) {
     // 页面加载时执行
+    this.initAnimation()
+  },
+
+  onShow: function() {
+    // 执行Logo动画
+    this.animateLogo()
+  },
+
+  // 初始化动画
+  initAnimation: function() {
+    this.logoAnimation = wx.createAnimation({
+      duration: 3000,
+      timingFunction: 'ease-in-out',
+      delay: 0
+    })
+
+    this.buttonAnimation = wx.createAnimation({
+      duration: 500,
+      timingFunction: 'ease',
+      delay: 0
+    })
+  },
+
+  // Logo动画
+  animateLogo: function() {
+    this.logoAnimation.scale(1.05).step()
+    this.logoAnimation.scale(1).step()
+    
+    // 设置循环动画
+    const animation = this.logoAnimation.export()
+    const timer = setInterval(() => {
+      this.setData({
+        logoAnimationData: animation
+      })
+    }, 3000)
+
+    // 保存timer以便在页面卸载时清除
+    this.logoAnimationTimer = timer
+
+    // 初始设置
+    this.setData({
+      logoAnimationData: animation
+    })
+  },
+
+  // 按钮动画
+  animateButton: function() {
+    this.buttonAnimation.scale(0.95).step()
+    this.buttonAnimation.scale(1).step()
+    
+    this.setData({
+      buttonAnimationData: this.buttonAnimation.export()
+    })
+  },
+
+  // 输入框获取焦点
+  onInputFocus: function(e) {
+    const type = e.currentTarget.dataset.type
+    let inputFocus = this.data.inputFocus
+    inputFocus[type] = true
+    
+    this.setData({
+      inputFocus: inputFocus
+    })
+  },
+
+  // 输入框失去焦点
+  onInputBlur: function(e) {
+    const type = e.currentTarget.dataset.type
+    let inputFocus = this.data.inputFocus
+    inputFocus[type] = false
+    
+    this.setData({
+      inputFocus: inputFocus
+    })
   },
 
   // 输入手机号
@@ -37,6 +119,14 @@ Page({
       })
       return
     }
+
+    // 按钮动画
+    this.animateButton()
+
+    // 震动反馈
+    wx.vibrateShort({
+      type: 'medium'
+    })
 
     // 模拟发送验证码
     wx.showToast({
@@ -84,6 +174,14 @@ Page({
       return
     }
 
+    // 按钮动画
+    this.animateButton()
+
+    // 震动反馈
+    wx.vibrateShort({
+      type: 'medium'
+    })
+
     // 模拟登录成功
     wx.showLoading({
       title: '登录中...',
@@ -100,15 +198,33 @@ Page({
         phone: phone
       }
 
-      // 跳转到首页
-      wx.switchTab({
-        url: '/pages/index/index'
+      // 登录成功提示
+      wx.showToast({
+        title: '登录成功',
+        icon: 'success',
+        duration: 1500
       })
+
+      // 延迟跳转，让用户看到成功提示
+      setTimeout(() => {
+        // 跳转到首页
+        wx.switchTab({
+          url: '/pages/index/index'
+        })
+      }, 1000)
     }, 1500)
   },
 
   // 微信一键登录
   wechatLogin: function () {
+    // 按钮动画
+    this.animateButton()
+
+    // 震动反馈
+    wx.vibrateShort({
+      type: 'medium'
+    })
+
     wx.showLoading({
       title: '登录中...',
     })
@@ -128,10 +244,20 @@ Page({
               avatarUrl: '/images/avatar.png'
             }
 
-            // 跳转到首页
-            wx.switchTab({
-              url: '/pages/index/index'
+            // 登录成功提示
+            wx.showToast({
+              title: '登录成功',
+              icon: 'success',
+              duration: 1500
             })
+
+            // 延迟跳转，让用户看到成功提示
+            setTimeout(() => {
+              // 跳转到首页
+              wx.switchTab({
+                url: '/pages/index/index'
+              })
+            }, 1000)
           }, 1500)
         } else {
           wx.hideLoading()
@@ -149,5 +275,26 @@ Page({
         })
       }
     })
+  },
+
+  // 显示协议
+  showAgreement: function(e) {
+    const type = e.currentTarget.dataset.type
+    let title = type === 'user' ? '用户协议' : '隐私政策'
+    
+    wx.showModal({
+      title: title,
+      content: `这是${title}的内容，请仔细阅读并同意。`,
+      showCancel: false,
+      confirmText: '我已阅读',
+      confirmColor: '#667eea'
+    })
+  },
+
+  onUnload: function() {
+    // 清除定时器
+    if (this.logoAnimationTimer) {
+      clearInterval(this.logoAnimationTimer)
+    }
   }
 })

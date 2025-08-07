@@ -1,11 +1,16 @@
 <!--pages/index/index.wxml-->
 <view class="container">
+  <!-- 背景装饰元素 -->
+  <view class="bg-decoration bg-decoration-1"></view>
+  <view class="bg-decoration bg-decoration-2"></view>
+  
   <!-- 欢迎横幅 -->
   <view class="welcome-banner">
     <view class="welcome-text">
       <text class="greeting">您好，{{userInfo.nickName || '用户'}}</text>
       <text class="date">{{currentDate}}</text>
     </view>
+    <view class="welcome-decoration"></view>
   </view>
 
   <!-- 快捷操作 -->
@@ -17,6 +22,7 @@
         <text class="action-title">AI陪伴对话</text>
         <text class="action-desc">与AI助手进行日常交流</text>
       </view>
+      <view class="card-shine"></view>
     </view>
     
     <view class="action-card" bindtap="goToAssessment">
@@ -25,6 +31,7 @@
         <text class="action-title">心理测评</text>
         <text class="action-desc">评估您的心理健康状态</text>
       </view>
+      <view class="card-shine"></view>
     </view>
     
     <view class="action-card" bindtap="goToHealthRisk">
@@ -33,6 +40,7 @@
         <text class="action-title">健康风险评估</text>
         <text class="action-desc">上传报告获取健康建议</text>
       </view>
+      <view class="card-shine"></view>
     </view>
     
     <view class="action-card" bindtap="goToTasks">
@@ -41,12 +49,13 @@
         <text class="action-title">待办任务</text>
         <text class="action-desc">查看社区推送的任务</text>
       </view>
+      <view class="card-shine"></view>
     </view>
   </view>
 
   <!-- 健康状态 -->
   <view class="section-title">健康状态</view>
-  <view class="health-status">
+  <view class="health-status {{healthStatus.status}}">
     <view class="status-icon {{healthStatus.status}}">
       <block wx:if="{{healthStatus.status === 'normal'}}">😊</block>
       <block wx:elif="{{healthStatus.status === 'warning'}}">😐</block>
@@ -56,6 +65,7 @@
       <text class="status-text">{{healthStatus.text}}</text>
       <text class="status-date">上次测评时间: {{healthStatus.lastAssessmentDate}}</text>
     </view>
+    <view class="status-indicator"></view>
   </view>
 
   <!-- 最近消息 -->
@@ -78,6 +88,7 @@
           </view>
           <text class="message-time">{{item.time}}</text>
         </view>
+        <view class="message-arrow">›</view>
       </view>
     </block>
     <view wx:else class="no-message">

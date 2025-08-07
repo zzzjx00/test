@@ -13,7 +13,13 @@ Page({
       }
     ],
     inputValue: '',
-    isRecording: false
+    isRecording: false,
+    isAiTyping: false,
+    scrollToMessage: '',
+    inputFocus: false,
+    animationData: {},
+    recordingDuration: 0,
+    recordingTimer: null
   },
 
   onLoad: function (options) {
@@ -22,7 +28,23 @@ Page({
       wx.redirectTo({
         url: '/pages/login/login'
       })
+      return
     }
+    
+    // 创建动画实例
+    this.animation = wx.createAnimation({
+      duration: 500,
+      timingFunction: 'ease',
+    })
+  },
+  
+  onShow: function() {
+    // 自动聚焦输入框
+    setTimeout(() => {
+      this.setData({
+        inputFocus: true
+      })
+    }, 300)
   },
 
   // 输入消息
@@ -36,6 +58,19 @@ Page({
   sendMessage: function () {
     const content = this.data.inputValue.trim()
     if (!content) return
+
+    // 按钮动画
+    this.animation.scale(0.95).step()
+    this.animation.scale(1).step()
+    
+    this.setData({
+      animationData: this.animation.export()
+    })
+    
+    // 震动反馈
+    wx.vibrateShort({
+      type: 'light'
+    })
 
     // 添加用户消息
     this.addMessage('user', content)
@@ -51,14 +86,22 @@ Page({
 
   // 调用AI聊天API
   getAiReply: function (message) {
-    wx.showLoading({
-      title: 'AI思考中...',
+    // 显示AI正在输入状态
+    this.setData({
+      isAiTyping: true
     })
+    
+    // 滚动到底部显示输入指示器
+    this.scrollToBottom()
 
     // 使用API工具调用后端
     api.ai.sendChatMessage(message)
       .then(res => {
-        wx.hideLoading()
+        // 隐藏AI正在输入状态
+        this.setData({
+          isAiTyping: false
+        })
+        
         if (res.success) {
           // 添加AI回复消息
           this.addMessage('ai', res.data.content)
@@ -74,7 +117,11 @@ Page({
         }
       })
       .catch(err => {
-        wx.hideLoading()
+        // 隐藏AI正在输入状态
+        this.setData({
+          isAiTyping: false
+        })
+        
         console.error('API请求失败:', err)
         wx.showToast({
           title: '网络请求失败',
@@ -98,8 +145,9 @@ Page({
     const minutes = now.getMinutes().toString().padStart(2, '0')
     const time = `${hours}:${minutes}`
 
+    const messageId = Date.now()
     const message = {
-      id: Date.now(),
+      id: messageId,
       type: type,
       content: content,
       time: time
@@ -107,21 +155,39 @@ Page({
 
     const messages = [...this.data.messages, message]
     this.setData({
-      messages: messages
+      messages: messages,
+      scrollToMessage: `msg-${messageId}`
     })
 
     // 滚动到底部
     this.scrollToBottom()
+    
+    // 如果是AI消息，添加震动反馈
+    if (type === 'ai') {
+      wx.vibrateShort({
+        type: 'light'
+      })
+    }
   },
 
   // 模拟AI回复（作为备用方案）
   simulateAiReply: function () {
-    wx.showLoading({
-      title: 'AI思考中...',
+    // 显示AI正在输入状态
+    this.setData({
+      isAiTyping: true
     })
+    
+    // 滚动到底部显示输入指示器
+    this.scrollToBottom()
 
+    // 模拟思考时间
+    const thinkingTime = Math.floor(Math.random() * 1000) + 1500
+    
     setTimeout(() => {
-      wx.hideLoading()
+      // 隐藏AI正在输入状态
+      this.setData({
+        isAiTyping: false
+      })
 
       const aiResponses = [
         '您好！很高兴能和您聊天。',
@@ -136,7 +202,7 @@ Page({
       
       const randomResponse = aiResponses[Math.floor(Math.random() * aiResponses.length)]
       this.addMessage('ai', randomResponse)
-    }, 1500)
+    }, thinkingTime)
   },
 
   // 滚动到底部
@@ -161,19 +227,20 @@ Page({
       return
     }
 
+    // 震动反馈
+    wx.vibrateShort({
+      type: 'medium'
+    })
+
     this.setData({
-      isRecording: true
+      isRecording: true,
+      recordingDuration: 0
     })
 
     // 检查录音权限
     wx.authorize({
       scope: 'scope.record',
       success: () => {
-        wx.showToast({
-          title: '开始录音...',
-          icon: 'none'
-        })
-
         // 开始录音
         const recorderManager = wx.getRecorderManager()
         recorderManager.onStop((res) => {
@@ -189,12 +256,15 @@ Page({
           format: 'mp3'
         })
 
-        // 5秒后自动停止录音（模拟）
+        // 开始计时
+        this.startRecordingTimer()
+        
+        // 60秒后自动停止录音
         setTimeout(() => {
           if (this.data.isRecording) {
-            recorderManager.stop()
+            this.stopVoiceInput()
           }
-        }, 5000)
+        }, 60000)
       },
       fail: () => {
         this.setData({
@@ -207,11 +277,41 @@ Page({
       }
     })
   },
+  
+  // 开始录音计时器
+  startRecordingTimer: function() {
+    // 清除可能存在的旧计时器
+    if (this.data.recordingTimer) {
+      clearInterval(this.data.recordingTimer)
+    }
+    
+    // 创建新计时器
+    const timer = setInterval(() => {
+      this.setData({
+        recordingDuration: this.data.recordingDuration + 1
+      })
+    }, 1000)
+    
+    this.setData({
+      recordingTimer: timer
+    })
+  },
 
   // 处理语音文件
   processVoiceFile: function (filePath) {
-    // 在实际应用中，这里应该上传语音文件到服务器进行语音识别
-    // 目前我们使用模拟的方式
+    // 清除计时器
+    if (this.data.recordingTimer) {
+      clearInterval(this.data.recordingTimer)
+    }
+    
+    // 如果录音时间太短，可能是误触
+    if (this.data.recordingDuration < 1) {
+      this.setData({
+        isRecording: false,
+        recordingDuration: 0
+      })
+      return
+    }
     
     wx.showLoading({
       title: '识别中...',
@@ -225,11 +325,14 @@ Page({
       
       this.setData({
         inputValue: recognizedText,
-        isRecording: false
+        isRecording: false,
+        recordingDuration: 0
       })
       
-      // 可以选择自动发送识别结果
-      // this.sendMessage()
+      // 自动发送识别结果
+      setTimeout(() => {
+        this.sendMessage()
+      }, 500)
       
       wx.showToast({
         title: '语音识别完成',
@@ -248,11 +351,18 @@ Page({
         if (data.success) {
           this.setData({
             inputValue: data.text,
-            isRecording: false
+            isRecording: false,
+            recordingDuration: 0
           })
+          
+          // 自动发送识别结果
+          setTimeout(() => {
+            this.sendMessage()
+          }, 500)
         } else {
           this.setData({
-            isRecording: false
+            isRecording: false,
+            recordingDuration: 0
           })
           wx.showToast({
             title: '语音识别失败',
@@ -262,7 +372,8 @@ Page({
       },
       fail: () => {
         this.setData({
-          isRecording: false
+          isRecording: false,
+          recordingDuration: 0
         })
         wx.showToast({
           title: '语音上传失败',
@@ -275,23 +386,96 @@ Page({
 
   // 停止语音输入
   stopVoiceInput: function () {
+    // 震动反馈
+    wx.vibrateShort({
+      type: 'light'
+    })
+    
     this.setData({
       isRecording: false
     })
     
     wx.getRecorderManager().stop()
-    wx.showToast({
-      title: '录音已停止',
-      icon: 'none'
-    })
   },
 
   // 播放语音
   playVoice: function (e) {
     const messageId = e.currentTarget.dataset.id
+    
+    // 按钮动画
+    this.animation.scale(0.95).step()
+    this.animation.scale(1).step()
+    
+    this.setData({
+      animationData: this.animation.export()
+    })
+    
+    // 震动反馈
+    wx.vibrateShort({
+      type: 'light'
+    })
+    
     wx.showToast({
       title: '正在播放语音...',
-      icon: 'none'
+      icon: 'none',
+      duration: 2000
     })
+    
+    // 实际应用中的语音播放逻辑
+    /*
+    const innerAudioContext = wx.createInnerAudioContext()
+    innerAudioContext.src = 'https://example.com/audio/' + messageId + '.mp3'
+    innerAudioContext.play()
+    */
+  },
+  
+  // 页面卸载时清理资源
+  onUnload: function() {
+    // 清除计时器
+    if (this.data.recordingTimer) {
+      clearInterval(this.data.recordingTimer)
+    }
+    
+    // 停止可能正在进行的录音
+    if (this.data.isRecording) {
+      wx.getRecorderManager().stop()
+    }
+  },
+  
+  // 下拉刷新
+  onPullDownRefresh: function() {
+    // 加载更多历史消息
+    setTimeout(() => {
+      // 模拟加载历史消息
+      const historyMessages = [
+        {
+          id: Date.now() - 10000,
+          type: 'user',
+          content: '我最近睡眠不太好，有什么建议吗？',
+          time: '昨天 21:30'
+        },
+        {
+          id: Date.now() - 9000,
+          type: 'ai',
+          content: '睡眠问题可能与多种因素有关。建议您保持规律的作息时间，睡前避免使用电子设备，创造舒适的睡眠环境，适当运动但避免睡前剧烈运动，减少咖啡因和酒精摄入。如果问题持续，建议咨询专业医生。',
+          time: '昨天 21:32'
+        }
+      ]
+      
+      this.setData({
+        messages: [...historyMessages, ...this.data.messages]
+      })
+      
+      wx.stopPullDownRefresh()
+    }, 1000)
+  },
+  
+  // 分享
+  onShareAppMessage: function () {
+    return {
+      title: 'AI心理健康助手 - 随时随地的心灵陪伴',
+      path: '/pages/index/index',
+      imageUrl: '/images/share-image.png'
+    }
   }
 })
