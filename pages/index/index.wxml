@@ -53,21 +53,6 @@
     </view>
   </view>
 
-  <!-- 健康状态 -->
-  <view class="section-title">健康状态</view>
-  <view class="health-status {{healthStatus.status}}">
-    <view class="status-icon {{healthStatus.status}}">
-      <block wx:if="{{healthStatus.status === 'normal'}}">😊</block>
-      <block wx:elif="{{healthStatus.status === 'warning'}}">😐</block>
-      <block wx:else>😟</block>
-    </view>
-    <view class="status-info">
-      <text class="status-text">{{healthStatus.text}}</text>
-      <text class="status-date">上次测评时间: {{healthStatus.lastAssessmentDate}}</text>
-    </view>
-    <view class="status-indicator"></view>
-  </view>
-
   <!-- 最近消息 -->
   <view class="section-title">最近消息</view>
   <view class="recent-messages">

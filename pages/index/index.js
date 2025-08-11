@@ -182,8 +182,8 @@ Page({
 
   // 跳转到待办任务页面
   goToTasks: function () {
-    wx.switchTab({
-      url: '/pages/tasks/tasks'
+    wx.navigateTo({
+      url: '/pages/messages/messages'
     })
   },
 

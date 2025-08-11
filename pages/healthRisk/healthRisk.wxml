@@ -7,8 +7,8 @@
     
     <view class="upload-area" bindtap="chooseFile">
       <view class="upload-icon">📄</view>
-      <view class="upload-text">点击或拖拽文件到此处上传</view>
-      <view class="upload-tip">支持JPG、PNG格式</view>
+      <view class="upload-text">点击此处上传报告</view>
+      <view class="upload-tip">支持拍照或从相册选择照片</view>
     </view>
     
     <!-- 已上传文件列表 -->

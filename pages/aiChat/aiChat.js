@@ -19,7 +19,15 @@ Page({
     inputFocus: false,
     animationData: {},
     recordingDuration: 0,
-    recordingTimer: null
+    recordingTimer: null,
+    aiStatus: 'online', // online, thinking, offline
+    aiStatusText: 'AI助手在线',
+    suggestedQuestions: [
+      '我最近感到有些焦虑，有什么建议吗？',
+      '如何保持良好的心理健康？',
+      '推荐一些放松心情的方法',
+      '如何改善睡眠质量？'
+    ]
   },
 
   onLoad: function (options) {
@@ -35,6 +43,33 @@ Page({
     this.animation = wx.createAnimation({
       duration: 500,
       timingFunction: 'ease',
+    })
+    
+    // 检查网络状态
+    wx.getNetworkType({
+      success: (res) => {
+        if (res.networkType === 'none') {
+          this.setData({
+            aiStatus: 'offline',
+            aiStatusText: 'AI助手离线'
+          })
+        }
+      }
+    })
+    
+    // 监听网络状态变化
+    wx.onNetworkStatusChange((res) => {
+      if (res.isConnected) {
+        this.setData({
+          aiStatus: 'online',
+          aiStatusText: 'AI助手在线'
+        })
+      } else {
+        this.setData({
+          aiStatus: 'offline',
+          aiStatusText: 'AI助手离线'
+        })
+      }
     })
   },
   
@@ -88,7 +123,9 @@ Page({
   getAiReply: function (message) {
     // 显示AI正在输入状态
     this.setData({
-      isAiTyping: true
+      isAiTyping: true,
+      aiStatus: 'thinking',
+      aiStatusText: 'AI助手思考中...'
     })
     
     // 滚动到底部显示输入指示器
@@ -99,12 +136,21 @@ Page({
       .then(res => {
         // 隐藏AI正在输入状态
         this.setData({
-          isAiTyping: false
+          isAiTyping: false,
+          aiStatus: 'online',
+          aiStatusText: 'AI助手在线'
         })
         
         if (res.success) {
           // 添加AI回复消息
           this.addMessage('ai', res.data.content)
+          
+          // 更新建议问题
+          if (res.data.suggestedQuestions && res.data.suggestedQuestions.length > 0) {
+            this.setData({
+              suggestedQuestions: res.data.suggestedQuestions
+            })
+          }
         } else {
           // 处理错误
           console.error('AI回复错误:', res)
@@ -119,7 +165,9 @@ Page({
       .catch(err => {
         // 隐藏AI正在输入状态
         this.setData({
-          isAiTyping: false
+          isAiTyping: false,
+          aiStatus: 'online',
+          aiStatusText: 'AI助手在线'
         })
         
         console.error('API请求失败:', err)
@@ -427,6 +475,62 @@ Page({
     innerAudioContext.src = 'https://example.com/audio/' + messageId + '.mp3'
     innerAudioContext.play()
     */
+  },
+  
+  // 复制消息内容
+  copyMessage: function (e) {
+    const content = e.currentTarget.dataset.content
+    
+    wx.setClipboardData({
+      data: content,
+      success: () => {
+        wx.showToast({
+          title: '复制成功',
+          icon: 'success',
+          duration: 1500
+        })
+      }
+    })
+  },
+  
+  // 使用建议问题
+  useSuggestedQuestion: function (e) {
+    const question = e.currentTarget.dataset.question
+    
+    this.setData({
+      inputValue: question
+    })
+    
+    // 自动发送
+    setTimeout(() => {
+      this.sendMessage()
+    }, 200)
+  },
+  
+  // 清空聊天记录
+  clearChat: function () {
+    wx.showModal({
+      title: '清空聊天',
+      content: '确定要清空所有聊天记录吗？',
+      confirmText: '清空',
+      confirmColor: '#f56565',
+      success: (res) => {
+        if (res.confirm) {
+          // 保留初始欢迎消息
+          const welcomeMessage = this.data.messages[0]
+          
+          this.setData({
+            messages: [welcomeMessage],
+            scrollToMessage: `msg-${welcomeMessage.id}`
+          })
+          
+          wx.showToast({
+            title: '聊天记录已清空',
+            icon: 'success'
+          })
+        }
+      }
+    })
   },
   
   // 页面卸载时清理资源

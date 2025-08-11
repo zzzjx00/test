@@ -1,8 +1,8 @@
 <!--pages/profile/profile.wxml-->
 <view class="container">
   <!-- 个人信息头部 -->
-  <view class="profile-header card">
-    <view class="avatar-container" bindtap="chooseAvatar">
+  <view class="profile-header card" bindtap="goToBasicInfo">
+    <view class="avatar-container" catchtap="chooseAvatar">
       <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
       <view class="edit-avatar">
         <text class="edit-icon">📷</text>
@@ -14,96 +14,45 @@
     </view>
   </view>
 
-  <!-- 个人信息表单 -->
-  <view class="profile-form card">
-    <view class="form-header">
-      <text class="form-title">基本信息</text>
-      <view class="edit-toggle" bindtap="toggleEditMode" wx:if="{{!isEditing}}">
-        <text class="edit-text">编辑</text>
-      </view>
-    </view>
 
-    <block wx:if="{{isEditing}}">
-      <form bindsubmit="saveUserInfo">
-        <view class="form-group">
-          <text class="form-label">姓名</text>
-          <input class="form-input" name="nickName" value="{{userInfo.nickName}}" placeholder="请输入姓名" />
-        </view>
-        <view class="form-group">
-          <text class="form-label">性别</text>
-          <radio-group class="radio-group" name="gender">
-            <label class="radio">
-              <radio value="男" checked="{{userInfo.gender === '男'}}" />男
-            </label>
-            <label class="radio">
-              <radio value="女" checked="{{userInfo.gender === '女'}}" />女
-            </label>
-          </radio-group>
-        </view>
-        <view class="form-group">
-          <text class="form-label">年龄</text>
-          <input class="form-input" type="number" name="age" value="{{userInfo.age}}" placeholder="请输入年龄" />
-        </view>
-        <view class="form-group">
-          <text class="form-label">手机号码</text>
-          <input class="form-input" type="number" name="phone" value="{{userInfo.phone}}" placeholder="请输入手机号码" />
-        </view>
-        <view class="form-group">
-          <text class="form-label">紧急联系人</text>
-          <input class="form-input" name="emergencyContact" value="{{userInfo.emergencyContact}}" placeholder="请输入紧急联系人" />
-        </view>
-        <view class="form-group">
-          <text class="form-label">紧急联系电话</text>
-          <input class="form-input" type="number" name="emergencyPhone" value="{{userInfo.emergencyPhone}}" placeholder="请输入紧急联系电话" />
-        </view>
-        <view class="form-group">
-          <text class="form-label">所属社区</text>
-          <input class="form-input" name="community" value="{{userInfo.community}}" placeholder="请输入所属社区" />
-        </view>
-        <view class="form-group">
-          <text class="form-label">详细地址</text>
-          <input class="form-input" name="address" value="{{userInfo.address}}" placeholder="请输入详细地址" />
-        </view>
-        <view class="form-actions">
-          <button class="btn-cancel" bindtap="toggleEditMode">取消</button>
-          <button class="btn-save" form-type="submit">保存</button>
-        </view>
-      </form>
-    </block>
-    <block wx:else>
-      <view class="info-item">
-        <text class="info-label">姓名</text>
-        <text class="info-value">{{userInfo.nickName}}</text>
+  <!-- 快捷操作 -->
+  <view class="section-title">快捷操作</view>
+  <view class="quick-actions">
+    <view class="action-card" bindtap="goToAiChat">
+      <view class="action-icon chat-icon">💬</view>
+      <view class="action-info">
+        <text class="action-title">AI陪伴对话</text>
+        <text class="action-desc">与AI助手进行日常交流</text>
       </view>
-      <view class="info-item">
-        <text class="info-label">性别</text>
-        <text class="info-value">{{userInfo.gender}}</text>
+      <view class="card-shine"></view>
+    </view>
+    
+    <view class="action-card" bindtap="goToAssessment">
+      <view class="action-icon assessment-icon">📋</view>
+      <view class="action-info">
+        <text class="action-title">心理测评</text>
+        <text class="action-desc">评估您的心理健康状态</text>
       </view>
-      <view class="info-item">
-        <text class="info-label">年龄</text>
-        <text class="info-value">{{userInfo.age}}岁</text>
+      <view class="card-shine"></view>
+    </view>
+    
+    <view class="action-card" bindtap="goToHealthRisk">
+      <view class="action-icon health-icon">🩺</view>
+      <view class="action-info">
+        <text class="action-title">健康风险评估</text>
+        <text class="action-desc">上传报告获取健康建议</text>
       </view>
-      <view class="info-item">
-        <text class="info-label">手机号码</text>
-        <text class="info-value">{{userInfo.phone}}</text>
+      <view class="card-shine"></view>
+    </view>
+    
+    <view class="action-card" bindtap="goToTasks">
+      <view class="action-icon task-icon">📝</view>
+      <view class="action-info">
+        <text class="action-title">待办任务</text>
+        <text class="action-desc">查看社区推送的任务</text>
       </view>
-      <view class="info-item">
-        <text class="info-label">紧急联系人</text>
-        <text class="info-value">{{userInfo.emergencyContact}}</text>
-      </view>
-      <view class="info-item">
-        <text class="info-label">紧急联系电话</text>
-        <text class="info-value">{{userInfo.emergencyPhone}}</text>
-      </view>
-      <view class="info-item">
-        <text class="info-label">所属社区</text>
-        <text class="info-value">{{userInfo.community}}</text>
-      </view>
-      <view class="info-item">
-        <text class="info-label">详细地址</text>
-        <text class="info-value">{{userInfo.address}}</text>
-      </view>
-    </block>
+      <view class="card-shine"></view>
+    </view>
   </view>
 
   <!-- 风险等级 -->

@@ -26,36 +26,57 @@ Page({
 
   // 选择文件上传
   chooseFile: function () {
+    wx.showActionSheet({
+      itemList: ['拍照', '从相册选择'],
+      success: (res) => {
+        if (res.tapIndex === 0) {
+          // 拍照
+          this.chooseImage('camera');
+        } else if (res.tapIndex === 1) {
+          // 从相册选择
+          this.chooseImage('album');
+        }
+      }
+    })
+  },
+
+  // 选择图片
+  chooseImage: function (sourceType) {
     wx.chooseMedia({
       count: 1,
       mediaType: ['image'],
-      sourceType: ['album', 'camera'],
+      sourceType: [sourceType],
       success: (res) => {
-        const tempFilePath = res.tempFiles[0].tempFilePath
-        const fileName = tempFilePath.substring(tempFilePath.lastIndexOf('/') + 1)
-        
-        // 添加到上传文件列表
-        const fileSize = res.tempFiles[0].size;
-        const fileSizeKB = (fileSize / 1024).toFixed(2);
-        
-        const uploadedFiles = [...this.data.uploadedFiles, {
-          id: Date.now(),
-          name: fileName,
-          path: tempFilePath,
-          size: fileSize,
-          sizeKB: fileSizeKB,
-          uploading: true,
-          progress: 0
-        }]
-        
-        this.setData({
-          uploadedFiles: uploadedFiles
-        })
-        
-        // 模拟上传进度
-        this.simulateUploadProgress(uploadedFiles.length - 1)
+        this.processUploadedFile(res);
       }
     })
+  },
+
+  // 处理上传的文件
+  processUploadedFile: function (res) {
+    const tempFilePath = res.tempFiles[0].tempFilePath
+    const fileName = tempFilePath.substring(tempFilePath.lastIndexOf('/') + 1)
+    
+    // 添加到上传文件列表
+    const fileSize = res.tempFiles[0].size;
+    const fileSizeKB = (fileSize / 1024).toFixed(2);
+    
+    const uploadedFiles = [...this.data.uploadedFiles, {
+      id: Date.now(),
+      name: fileName,
+      path: tempFilePath,
+      size: fileSize,
+      sizeKB: fileSizeKB,
+      uploading: true,
+      progress: 0
+    }]
+    
+    this.setData({
+      uploadedFiles: uploadedFiles
+    })
+    
+    // 模拟上传进度
+    this.simulateUploadProgress(uploadedFiles.length - 1)
   },
 
   // 模拟上传进度
@@ -84,32 +105,29 @@ Page({
         // 模拟分析完成
         setTimeout(() => {
           wx.hideLoading()
-          wx.showModal({
-            title: '分析完成',
-            content: '您的健康状况良好，无明显风险。建议保持良好的生活习惯，定期进行心理健康检查。',
-            showCancel: false,
-            success: (res) => {
-              if (res.confirm) {
-                // 添加到历史记录
-                const now = new Date()
-                const year = now.getFullYear()
-                const month = (now.getMonth() + 1).toString().padStart(2, '0')
-                const day = now.getDate().toString().padStart(2, '0')
-                const dateStr = `${year}-${month}-${day}`
-                
-                const historyList = [{
-                  id: Date.now(),
-                  title: '健康风险评估报告',
-                  date: dateStr,
-                  riskLevel: 'low',
-                  riskText: '低风险'
-                }, ...this.data.historyList]
-                
-                this.setData({
-                  historyList: historyList
-                })
-              }
-            }
+          
+          // 跳转到指标页面
+          wx.navigateTo({
+            url: `/pages/healthRisk/indicators/indicators?imagePath=${uploadedFiles[index].path}`
+          })
+          
+          // 添加到历史记录
+          const now = new Date()
+          const year = now.getFullYear()
+          const month = (now.getMonth() + 1).toString().padStart(2, '0')
+          const day = now.getDate().toString().padStart(2, '0')
+          const dateStr = `${year}-${month}-${day}`
+          
+          const historyList = [{
+            id: Date.now(),
+            title: '健康风险评估报告',
+            date: dateStr,
+            riskLevel: 'medium',
+            riskText: '中等风险'
+          }, ...this.data.historyList]
+          
+          this.setData({
+            historyList: historyList
           })
         }, 2000)
       } else {

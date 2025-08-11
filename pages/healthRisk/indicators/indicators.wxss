@@ -1,0 +1,267 @@
+/* pages/healthRisk/indicators/indicators.wxss */
+.container {
+  padding: 30rpx;
+  background-color: #f7fafc;
+  min-height: 100vh;
+}
+
+.page-header {
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+
+.page-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 10rpx;
+}
+
+.page-subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: #718096;
+}
+
+.image-preview {
+  margin-bottom: 30rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.image-preview image {
+  width: 100%;
+  max-height: 400rpx;
+  border-radius: 8rpx;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.loading-spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid rgba(102, 126, 234, 0.2);
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #718096;
+}
+
+.indicators-container {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.indicators-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #edf2f7;
+}
+
+.indicators-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.edit-toggle {
+  padding: 10rpx 20rpx;
+  background-color: #edf2f7;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  color: #4a5568;
+}
+
+.indicators-list {
+  margin-bottom: 30rpx;
+}
+
+.indicator-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  position: relative;
+  border-bottom: 1rpx solid #edf2f7;
+}
+
+.indicator-item:last-child {
+  border-bottom: none;
+}
+
+.indicator-item::before {
+  content: '';
+  position: absolute;
+  left: -30rpx;
+  top: 0;
+  bottom: 0;
+  width: 8rpx;
+}
+
+.indicator-item.normal::before {
+  background-color: #48bb78;
+}
+
+.indicator-item.low::before {
+  background-color: #3182ce;
+}
+
+.indicator-item.warning::before {
+  background-color: #ed8936;
+}
+
+.indicator-item.danger::before {
+  background-color: #e53e3e;
+}
+
+.indicator-info {
+  flex: 1;
+}
+
+.indicator-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #2d3748;
+  margin-bottom: 6rpx;
+}
+
+.indicator-reference {
+  display: block;
+  font-size: 24rpx;
+  color: #718096;
+}
+
+.indicator-value {
+  display: flex;
+  align-items: baseline;
+}
+
+.value {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.value-input {
+  width: 120rpx;
+  height: 60rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #2d3748;
+  text-align: right;
+  border-bottom: 2rpx solid #cbd5e0;
+  padding: 0 10rpx;
+}
+
+.unit {
+  font-size: 24rpx;
+  color: #718096;
+  margin-left: 6rpx;
+}
+
+.status-legend {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 30rpx;
+  padding: 20rpx 0;
+  border-top: 1rpx solid #edf2f7;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+}
+
+.legend-color {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-right: 8rpx;
+}
+
+.legend-color.normal {
+  background-color: #48bb78;
+}
+
+.legend-color.low {
+  background-color: #3182ce;
+}
+
+.legend-color.warning {
+  background-color: #ed8936;
+}
+
+.legend-color.danger {
+  background-color: #e53e3e;
+}
+
+.legend-text {
+  font-size: 24rpx;
+  color: #718096;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn-action {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 500;
+  background-color: #fff;
+  color: #4a5568;
+  margin: 0 10rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  border: 1rpx solid #e2e8f0;
+}
+
+.btn-action.primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  box-shadow: 0 8rpx 16rpx rgba(102, 126, 234, 0.3);
+  border: none;
+}
+
+.btn-action:first-child {
+  margin-left: 0;
+}
+
+.btn-action:last-child {
+  margin-right: 0;
+}
+
+.btn-action:active {
+  opacity: 0.9;
+  transform: translateY(2rpx);
+}

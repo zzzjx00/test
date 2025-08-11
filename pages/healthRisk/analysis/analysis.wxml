@@ -1,0 +1,107 @@
+<!--pages/healthRisk/analysis/analysis.wxml-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">健康风险分析报告</text>
+    <text class="page-subtitle">基于您提供的检测指标生成的个性化分析</text>
+  </view>
+  
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{isLoading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在生成分析报告，请稍候...</text>
+  </view>
+  
+  <block wx:if="{{!isLoading}}">
+    <!-- 总体风险评估 -->
+    <view class="risk-overview">
+      <view class="risk-score-container">
+        <view class="risk-score {{analysis.overallRisk}}">
+          <text class="score-value">{{analysis.overallScore}}</text>
+        </view>
+        <view class="risk-level-text">
+          <text class="risk-level {{analysis.overallRisk}}">
+            {{analysis.overallRisk === 'low' ? '低风险' : 
+              analysis.overallRisk === 'medium' ? '中等风险' : '高风险'}}
+          </text>
+          <text class="risk-description">总体健康状况良好，有少量指标需要关注</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 异常指标 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">需要关注的指标</text>
+      </view>
+      <view class="abnormal-indicators">
+        <view class="indicator-item {{item.status}}" wx:for="{{indicators}}" wx:key="name" wx:if="{{item.status !== 'normal'}}">
+          <view class="indicator-info">
+            <text class="indicator-name">{{item.name}}</text>
+            <text class="indicator-reference">参考范围: {{item.reference}} {{item.unit}}</text>
+          </view>
+          <view class="indicator-value">
+            <text class="value">{{item.value}}</text>
+            <text class="unit">{{item.unit}}</text>
+          </view>
+          <view class="status-indicator"></view>
+        </view>
+        <view class="no-abnormal" wx:if="{{!hasAbnormalIndicators}}">
+          <text>所有指标均在正常范围内</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 健康建议 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">健康建议</text>
+      </view>
+      <view class="recommendations">
+        <view class="recommendation-item {{item.priority}}" wx:for="{{analysis.recommendations}}" wx:key="title" bindtap="viewDetailedRecommendation" data-index="{{index}}">
+          <view class="recommendation-priority-indicator"></view>
+          <view class="recommendation-content">
+            <text class="recommendation-title">{{item.title}}</text>
+            <text class="recommendation-brief">{{item.content}}</text>
+          </view>
+          <view class="recommendation-arrow">›</view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 风险因素 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">风险评估</text>
+      </view>
+      <view class="risk-factors">
+        <view class="risk-factor-item" wx:for="{{analysis.riskFactors}}" wx:key="name">
+          <view class="risk-factor-header">
+            <text class="risk-factor-name">{{item.name}}</text>
+            <view class="risk-level-badge {{item.level}}">
+              {{item.level === 'low' ? '低' : 
+                item.level === 'medium' ? '中' : '高'}}
+            </view>
+          </view>
+          <text class="risk-factor-description">{{item.description}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="btn-action" bindtap="goToHome">
+        <text class="btn-icon">🏠</text>
+        <text>返回首页</text>
+      </button>
+      <button class="btn-action primary" bindtap="consultExpert">
+        <text class="btn-icon">👨‍⚕️</text>
+        <text>咨询专家</text>
+      </button>
+      <button class="btn-action" bindtap="shareReport" open-type="share">
+        <text class="btn-icon">📤</text>
+        <text>分享报告</text>
+      </button>
+    </view>
+  </block>
+</view>

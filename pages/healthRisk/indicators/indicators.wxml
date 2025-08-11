@@ -1,0 +1,75 @@
+<!--pages/healthRisk/indicators/indicators.wxml-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">健康指标确认</text>
+    <text class="page-subtitle">请确认以下从您的报告中提取的健康指标</text>
+  </view>
+  
+  <!-- 上传的图片预览 -->
+  <view class="image-preview" wx:if="{{imagePath}}">
+    <image src="{{imagePath}}" mode="aspectFit" bindtap="previewImage"></image>
+  </view>
+  
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{isLoading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在从报告中提取健康指标...</text>
+  </view>
+  
+  <!-- 指标列表 -->
+  <block wx:if="{{!isLoading}}">
+    <view class="indicators-container">
+      <view class="indicators-header">
+        <text class="indicators-title">健康指标</text>
+        <view class="edit-toggle" bindtap="toggleEditMode">
+          <text>{{editMode ? '完成' : '编辑'}}</text>
+        </view>
+      </view>
+      
+      <view class="indicators-list">
+        <view class="indicator-item {{item.status}}" wx:for="{{indicators}}" wx:key="name">
+          <view class="indicator-info">
+            <text class="indicator-name">{{item.name}}</text>
+            <text class="indicator-reference">参考范围: {{item.reference}} {{item.unit}}</text>
+          </view>
+          <view class="indicator-value">
+            <block wx:if="{{editMode}}">
+              <input class="value-input" type="digit" value="{{item.value}}" data-index="{{index}}" bindinput="updateIndicatorValue" />
+              <text class="unit">{{item.unit}}</text>
+            </block>
+            <block wx:else>
+              <text class="value">{{item.value}}</text>
+              <text class="unit">{{item.unit}}</text>
+            </block>
+          </view>
+          <view class="status-indicator"></view>
+        </view>
+      </view>
+      
+      <view class="status-legend">
+        <view class="legend-item">
+          <view class="legend-color normal"></view>
+          <text class="legend-text">正常</text>
+        </view>
+        <view class="legend-item">
+          <view class="legend-color low"></view>
+          <text class="legend-text">偏低</text>
+        </view>
+        <view class="legend-item">
+          <view class="legend-color warning"></view>
+          <text class="legend-text">偏高</text>
+        </view>
+        <view class="legend-item">
+          <view class="legend-color danger"></view>
+          <text class="legend-text">异常</text>
+        </view>
+      </view>
+      
+      <view class="action-buttons">
+        <button class="btn-action" bindtap="reupload">重新上传</button>
+        <button class="btn-action primary" bindtap="confirmIndicators">确认并生成报告</button>
+      </view>
+    </view>
+  </block>
+</view>

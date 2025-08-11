@@ -76,6 +76,48 @@
   opacity: 0.9;
 }
 
+/* 上传选项样式 */
+.upload-options {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 30rpx;
+}
+
+.upload-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 45%;
+  height: 200rpx;
+  background: linear-gradient(145deg, #f8fafc, #ffffff);
+  border-radius: 20rpx;
+  box-shadow: 
+    0 8rpx 24rpx rgba(0, 0, 0, 0.06),
+    0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  border: 1rpx solid rgba(255, 255, 255, 0.8);
+  transition: all 0.3s ease;
+}
+
+.upload-option:active {
+  transform: scale(0.98);
+  box-shadow: 
+    0 4rpx 12rpx rgba(0, 0, 0, 0.08),
+    0 1rpx 4rpx rgba(0, 0, 0, 0.06);
+}
+
+.option-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  color: #48bb78;
+}
+
+.option-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #4a5568;
+}
+
 .upload-area {
   border: 2rpx dashed #ddd;
   border-radius: 15rpx;

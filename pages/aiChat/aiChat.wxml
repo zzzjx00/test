@@ -4,24 +4,45 @@
   <view class="bg-decoration bg-decoration-1"></view>
   <view class="bg-decoration bg-decoration-2"></view>
   
+  <!-- 顶部提示栏 -->
+  <view class="chat-header">
+    <view class="ai-status {{aiStatus}}">
+      <view class="status-dot"></view>
+      <text class="status-text">{{aiStatusText}}</text>
+    </view>
+    <view class="chat-actions">
+      <view class="action-button" bindtap="clearChat">
+        <text class="action-icon">🗑️</text>
+      </view>
+    </view>
+  </view>
+  
   <!-- 聊天消息列表 -->
-  <scroll-view scroll-y class="chat-messages" scroll-into-view="{{scrollToMessage}}" scroll-with-animation="{{true}}">
+  <scroll-view scroll-y class="chat-messages" scroll-into-view="{{scrollToMessage}}" scroll-with-animation="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}" bounces="{{true}}">
+    <!-- 欢迎提示 -->
+    <view class="welcome-tip" wx:if="{{messages.length === 1}}">
+      <view class="tip-content">
+        <text class="tip-title">您可以这样问我</text>
+        <view class="suggested-questions">
+          <view class="question-item" wx:for="{{suggestedQuestions}}" wx:key="*this" bindtap="useSuggestedQuestion" data-question="{{item}}">
+            <text>{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
     <block wx:for="{{messages}}" wx:key="id">
       <view class="message {{item.type}}" id="msg-{{item.id}}">
         <view class="message-avatar">
           <image src="{{item.type === 'ai' ? '/images/ai_avatar.png' : '/images/user_avatar.png'}}" mode="aspectFill"></image>
           <view class="avatar-glow"></view>
         </view>
-        <view class="message-content">
+        <view class="message-content {{item.type === 'ai' ? 'ai-content' : ''}}">
           <view class="message-bubble">
             <text>{{item.content}}</text>
             <view class="bubble-shine"></view>
           </view>
-          <view class="message-actions" wx:if="{{item.type === 'ai'}}">
-            <button class="btn-play-voice" bindtap="playVoice" data-id="{{item.id}}">
-              <text class="play-icon">🔊</text> 播放语音
-            </button>
-          </view>
+          <!-- 移除了消息操作按钮 -->
           <text class="message-time">{{item.time}}</text>
         </view>
       </view>
@@ -52,10 +73,19 @@
       <view class="ripple" wx:if="{{isRecording}}"></view>
     </view>
     <input class="message-input" type="text" placeholder="请输入消息或按住麦克风语音输入" value="{{inputValue}}" bindinput="inputMessage" confirm-type="send" bindconfirm="sendMessage" focus="{{inputFocus}}"></input>
-    <button class="send-button" bindtap="sendMessage">
+    <button class="send-button" bindtap="sendMessage" disabled="{{!inputValue}}">
       <view class="btn-shine"></view>
       发送
     </button>
+  </view>
+
+  <!-- 快捷回复 -->
+  <view class="quick-replies" wx:if="{{messages.length > 1}}">
+    <scroll-view scroll-x class="quick-replies-scroll" enhanced="{{true}}" show-scrollbar="{{false}}">
+      <view class="quick-reply-item" wx:for="{{suggestedQuestions}}" wx:key="*this" bindtap="useSuggestedQuestion" data-question="{{item}}">
+        <text>{{item}}</text>
+      </view>
+    </scroll-view>
   </view>
   
   <!-- 录音提示 -->

@@ -209,7 +209,7 @@ Page({
       setTimeout(() => {
         // 跳转到首页
         wx.switchTab({
-          url: '/pages/index/index'
+          url: '/pages/aiChat/aiChat'
         })
       }, 1000)
     }, 1500)
@@ -255,7 +255,7 @@ Page({
             setTimeout(() => {
               // 跳转到首页
               wx.switchTab({
-                url: '/pages/index/index'
+                url: '/pages/aiChat/aiChat'
               })
             }, 1000)
           }, 1500)
