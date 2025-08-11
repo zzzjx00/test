@@ -1,6 +1,15 @@
 // app.js
 App({
   onLaunch: function () {
+      // 初始化微信云开发环境
+      if (!wx.cloud) {
+        console.error('请使用基础库 2.2.3 及以上的版本');
+      } else {
+        wx.cloud.init({
+          env: 'cloud1-1gc6s5oq06b7bd09', // TODO: 替换为您的云开发环境 ID
+          traceUser: true
+        });
+      }
     // 展示本地存储能力
     const logs = wx.getStorageSync('logs') || []
     logs.unshift(Date.now())

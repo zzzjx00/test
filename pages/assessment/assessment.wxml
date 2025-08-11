@@ -5,6 +5,15 @@
     <view class="intro-title">心理健康自测量表</view>
     <view class="intro-text">通过以下量表测试，了解您当前的心理健康状态。测试结果仅供参考，如有疑问请咨询专业人士。</view>
   </view>
+  
+  <!-- 推荐测评 -->
+  <view class="recommended-test" wx:if="{{recommendedTest}}">
+    <view class="recommend-info">
+      <view class="recommend-title">推荐测评：{{recommendedTest}}</view>
+      <view class="recommend-text">根据您的情况，我们推荐您完成此测评</view>
+    </view>
+    <button class="btn-recommend" bindtap="startRecommendedTest">立即测评</button>
+  </view>
 
   <!-- 测评列表 -->
   <view class="section-title">可用测评</view>
@@ -15,7 +24,7 @@
         <view class="assessment-desc">{{item.description}}</view>
         <view class="assessment-meta">
           <text class="meta-item">题目数量: {{item.questions}}题</text>
-          <text class="meta-item">预计用时: {{item.time}}</text>
+          <text class="meta-item">预计用时: {{item.duration}}</text>
         </view>
       </view>
       <button class="btn-start" bindtap="startAssessment" data-id="{{item.id}}">开始测评</button>

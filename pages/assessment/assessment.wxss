@@ -1,4 +1,236 @@
 /* pages/assessment/assessment.wxss */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+  padding: 30rpx;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+/* 测评介绍样式 */
+.assessment-intro {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  animation: fadeIn 0.5s ease-out;
+}
+
+.intro-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.intro-text {
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+/* 分区标题样式 */
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin: 30rpx 0 20rpx;
+  padding-left: 20rpx;
+  border-left: 8rpx solid #6C5CE7;
+}
+
+/* 测评列表样式 */
+.assessment-list {
+  margin-bottom: 30rpx;
+}
+
+.assessment-card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.assessment-info {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.assessment-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.assessment-desc {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 15rpx;
+  line-height: 1.5;
+}
+
+.assessment-meta {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  font-size: 24rpx;
+  color: #777;
+  margin-right: 20rpx;
+  background-color: #f1f3f5;
+  padding: 6rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+.btn-start {
+  background-color: #6C5CE7;
+  color: #fff;
+  font-size: 28rpx;
+  padding: 15rpx 30rpx;
+  border-radius: 40rpx;
+  min-width: 160rpx;
+  text-align: center;
+}
+
+/* 历史记录样式 */
+.history-list {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  animation: fadeIn 0.7s ease-out;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-info {
+  flex: 1;
+}
+
+.history-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.history-meta {
+  font-size: 24rpx;
+  color: #777;
+  margin-bottom: 10rpx;
+}
+
+.history-result {
+  display: flex;
+  align-items: center;
+}
+
+.result-label {
+  font-size: 26rpx;
+  color: #555;
+  margin-right: 10rpx;
+}
+
+.result-value {
+  font-size: 26rpx;
+  font-weight: 500;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+.result-value.normal {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.result-value.warning {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.history-action {
+  margin-left: 20rpx;
+}
+
+.icon-arrow {
+  font-size: 32rpx;
+  color: #adb5bd;
+}
+
+.no-history {
+  padding: 40rpx 0;
+  text-align: center;
+  color: #adb5bd;
+  font-size: 28rpx;
+}
+
+/* 推荐测评样式 */
+.recommended-test {
+  background-color: #e9d8fd;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 30rpx;
+  border: 2rpx solid #6C5CE7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.recommend-info {
+  flex: 1;
+}
+
+.recommend-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.recommend-text {
+  font-size: 24rpx;
+  color: #555;
+}
+
+.btn-recommend {
+  background-color: #6C5CE7;
+  color: #fff;
+  font-size: 26rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 30rpx;
+  margin-left: 20rpx;
+}
+
+/* 卡片通用样式 */
+.card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
 .container {
   padding: 32rpx;
   background: linear-gradient(180deg, #f7fafc 0%, #edf2f7 100%);

@@ -7,46 +7,64 @@
   </view>
 
   <block wx:else>
-    <!-- 测评标题和进度 -->
-    <view class="assessment-header">
-      <view class="assessment-title">{{assessment.title}}</view>
-      <view class="progress-container">
-        <progress percent="{{progress}}" stroke-width="3" activeColor="#4CAF50" backgroundColor="#E0E0E0" />
-        <text class="progress-text">{{currentQuestionIndex + 1}}/{{assessment.questions}}</text>
-      </view>
-    </view>
-
     <!-- 测评说明 -->
-    <view class="assessment-instructions" wx:if="{{currentQuestionIndex === 0}}">
-      <text>{{assessment.instructions}}</text>
+    <view wx:if="{{showInstructions}}" class="instructions">
+      <view class="instruction-title">{{assessment.title}}</view>
+      <view class="instruction-content">{{assessment.description}}</view>
+      <view class="instruction-detail">{{assessment.instructions}}</view>
+      <button class="start-btn" bindtap="startQuestionnaire">开始测评</button>
     </view>
 
-    <!-- 问题 -->
-    <view class="question-container">
-      <view class="question-number">问题 {{currentQuestionIndex + 1}}</view>
-      <view class="question-text">{{assessment.questionList[currentQuestionIndex].text}}</view>
-      
-      <!-- 选项 -->
-      <view class="options-container">
-        <view 
-          class="option-item {{answers[currentQuestionIndex] === option.value ? 'selected' : ''}}" 
-          wx:for="{{assessment.options}}" 
-          wx:for-item="option" 
-          wx:key="value"
-          bindtap="selectAnswer"
-          data-value="{{option.value}}"
-        >
-          <text class="option-text">{{option.label}}</text>
+    <!-- 测评内容 -->
+    <view wx:else class="questionnaire-content">
+      <!-- 进度条 -->
+      <view class="progress-container">
+        <progress percent="{{progress}}" stroke-width="4" activeColor="#6C5CE7" backgroundColor="#E0E0E0" />
+        <text class="progress-text">{{currentQuestionIndex + 1}}/{{assessment.questions.length}}</text>
+      </view>
+
+        <!-- 当前问题 -->
+      <view class="question-container">
+        <view class="question-number">第 {{currentQuestionIndex + 1}} 题</view>
+        <view class="question-text">{{assessment.questions[currentQuestionIndex].text}}</view>
+        
+        <!-- 选项列表 -->
+        <view class="options-container">
+          <view 
+            class="option-item {{answers[currentQuestionIndex] && answers[currentQuestionIndex].optionIndex === index ? 'selected' : ''}}" 
+            wx:for="{{assessment.questions[currentQuestionIndex].options}}" 
+            wx:for-index="index"
+            wx:key="index"
+            bindtap="selectAnswer"
+            data-value="{{index}}"
+            data-score="{{item.score}}"
+          >
+            <view class="option-radio">
+              <view class="radio-inner" wx:if="{{answers[currentQuestionIndex] && answers[currentQuestionIndex].optionIndex === index}}"></view>
+            </view>
+            <text class="option-text">{{item.text}}</text>
+          </view>
         </view>
       </view>
-    </view>
 
-    <!-- 导航按钮 -->
-    <view class="nav-buttons">
-      <button class="btn-prev" bindtap="prevQuestion" disabled="{{currentQuestionIndex === 0}}">上一题</button>
-      <button class="btn-next" bindtap="nextQuestion" disabled="{{answers[currentQuestionIndex] === null || submitting}}">
-        {{currentQuestionIndex === assessment.questions - 1 ? '提交' : '下一题'}}
-      </button>
+      <!-- 导航按钮 -->
+      <view class="nav-buttons">
+        <button class="btn-secondary" bindtap="prevQuestion" disabled="{{currentQuestionIndex === 0}}">
+          上一题
+        </button>
+        <button class="btn-primary" bindtap="nextQuestion" disabled="{{!answers[currentQuestionIndex]}}">
+          {{currentQuestionIndex === assessment.questions.length - 1 ? '提交测评' : '下一题'}}
+        </button>
+      </view>
+
+      <!-- 底部工具栏 -->
+      <view class="toolbar">
+        <button class="tool-btn" bindtap="showProgress">进度</button>
+        <button class="tool-btn" bindtap="saveDraft">保存</button>
+        <button class="tool-btn" bindtap="toggleAutoNext">
+          {{autoNext ? '关闭自动' : '开启自动'}}
+        </button>
+      </view>
     </view>
   </block>
 </view>

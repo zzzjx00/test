@@ -6,43 +6,143 @@
 // 导入配置
 const config = require('./config');
 
-// 后端服务基础URL
-const BASE_URL = config.apiBaseUrl;
-
 /**
  * 发送请求的通用方法
  * @param {Object} options - 请求选项
  * @returns {Promise} - 返回Promise对象
  */
 const request = (options) => {
-  return new Promise((resolve, reject) => {
-    wx.request({
-      url: `${BASE_URL}${options.url}`,
-      method: options.method || 'GET',
-      data: options.data,
-      header: {
-        'Content-Type': 'application/json',
-        ...options.header
-      },
-      success: (res) => {
-        if (res.statusCode >= 200 && res.statusCode < 300) {
-          resolve(res.data);
-        } else {
-          reject({
-            message: '请求失败',
-            status: res.statusCode,
-            data: res.data
-          });
-        }
-      },
-      fail: (err) => {
-        reject({
-          message: '网络错误',
-          error: err
-        });
-      }
+  // 初始化云函数环境
+  if (!wx.cloud.inited) {
+    wx.cloud.init({
+      env: 'cloud1-8g2y8jzc9b9b0c6c', // 默认环境ID，可以根据实际情况修改
+      traceUser: true
     });
-  });
+  }
+
+  // 使用云函数
+  if (config.useCloudFunction) {
+    return wx.cloud.callFunction({
+      name: options.cloudFunction || 'assessment',
+      data: {
+        action: options.action,
+        data: options.data
+      }
+    }).then(res => {
+      return res.result;
+    }).catch(err => {
+      console.error('云函数调用失败:', err);
+      throw {
+        message: '云函数调用失败',
+        error: err
+      };
+    });
+  } 
+  // 备用HTTP请求方式（保留以便将来需要）
+  else {
+    return new Promise((resolve, reject) => {
+      wx.showToast({
+        title: '当前版本仅支持云函数模式',
+        icon: 'none',
+        duration: 2000
+      });
+      reject({
+        message: '当前版本仅支持云函数模式'
+      });
+    });
+  }
+};
+
+/**
+ * 用户认证相关API
+ */
+const authApi = {
+  /**
+   * 用户登录
+   * @param {string} username - 用户名
+   * @param {string} password - 密码
+   * @returns {Promise} - 返回Promise对象
+   */
+  login: (username, password) => {
+    return request({
+      cloudFunction: 'user',
+      action: 'login',
+      data: { username, password }
+    });
+  },
+
+  /**
+   * 用户注册
+   * @param {Object} userData - 用户数据
+   * @returns {Promise} - 返回Promise对象
+   */
+  register: (userData) => {
+    return request({
+      cloudFunction: 'user',
+      action: 'register',
+      data: userData
+    });
+  }
+};
+
+/**
+ * 健康数据相关API
+ */
+const healthDataApi = {
+  /**
+   * 获取用户的健康数据
+   * @param {number} userId - 用户ID
+   * @returns {Promise} - 返回Promise对象
+   */
+  getUserHealthData: (userId) => {
+    return request({
+      cloudFunction: 'healthData',
+      action: 'getUserHealthData',
+      data: { userId }
+    });
+  },
+
+  /**
+   * 获取用户最新的健康数据
+   * @param {number} userId - 用户ID
+   * @returns {Promise} - 返回Promise对象
+   */
+  getLatestHealthData: (userId) => {
+    return request({
+      cloudFunction: 'healthData',
+      action: 'getLatestHealthData',
+      data: { userId }
+    });
+  },
+
+  /**
+   * 创建健康数据
+   * @param {number} userId - 用户ID
+   * @param {Object} healthData - 健康数据
+   * @returns {Promise} - 返回Promise对象
+   */
+  createHealthData: (userId, healthData) => {
+    return request({
+      cloudFunction: 'healthData',
+      action: 'createHealthData',
+      data: { userId, healthData }
+    });
+  },
+
+  /**
+   * 获取指定日期范围的健康数据
+   * @param {number} userId - 用户ID
+   * @param {string} startDate - 开始日期 (yyyy-MM-dd)
+   * @param {string} endDate - 结束日期 (yyyy-MM-dd)
+   * @returns {Promise} - 返回Promise对象
+   */
+  getHealthDataByDateRange: (userId, startDate, endDate) => {
+    return request({
+      cloudFunction: 'healthData',
+      action: 'getHealthDataByDateRange',
+      data: { userId, startDate, endDate }
+    });
+  }
 };
 
 /**
@@ -56,38 +156,15 @@ const aiApi = {
    */
   sendChatMessage: (message) => {
     return request({
-      url: '/ai/chat',
-      method: 'POST',
+      cloudFunction: 'aiChat',
+      action: 'sendMessage',
       data: { message }
-    });
-  },
-
-  /**
-   * 发送语音消息
-   * @param {string} text - 语音转文本结果
-   * @returns {Promise} - 返回Promise对象
-   */
-  sendVoiceMessage: (text) => {
-    return request({
-      url: '/ai/voice',
-      method: 'POST',
-      data: { text }
-    });
-  },
-
-  /**
-   * 检查AI服务健康状态
-   * @returns {Promise} - 返回Promise对象
-   */
-  checkHealth: () => {
-    return request({
-      url: '/ai/health'
     });
   }
 };
 
 /**
- * 心理测评相关API
+ * 心理测评相关API (使用云函数实现)
  */
 const assessmentApi = {
   /**
@@ -96,55 +173,60 @@ const assessmentApi = {
    */
   getAssessmentList: () => {
     return request({
-      url: '/assessment/list'
+      cloudFunction: 'assessment',
+      action: 'getAssessmentList',
+      data: {}
     });
   },
 
   /**
-   * 获取特定测评的详细信息和问题
+   * 获取用户测评历史
+   * @returns {Promise} - 返回Promise对象
+   */
+  getUserHistory: () => {
+    return request({
+      cloudFunction: 'assessment',
+      action: 'getUserHistory',
+      data: {}
+    });
+  },
+
+  /**
+   * 获取测评详情
    * @param {number} assessmentId - 测评ID
    * @returns {Promise} - 返回Promise对象
    */
-  getAssessmentById: (assessmentId) => {
+  getAssessmentDetail: (assessmentId) => {
     return request({
-      url: `/assessment/${assessmentId}`
+      cloudFunction: 'assessment',
+      action: 'getAssessmentDetail',
+      data: { id: assessmentId }
     });
   },
 
   /**
-   * 提交测评答案并获取结果
-   * @param {number} assessmentId - 测评ID
-   * @param {string} userId - 用户ID
-   * @param {Array} answers - 用户答案
-   * @returns {Promise} - 返回Promise对象
-   */
-  submitAssessment: (assessmentId, userId, answers) => {
-    return request({
-      url: `/assessment/${assessmentId}/submit`,
-      method: 'POST',
-      data: { userId, answers }
-    });
-  },
-
-  /**
-   * 获取用户的测评历史记录
-   * @param {string} userId - 用户ID
-   * @returns {Promise} - 返回Promise对象
-   */
-  getUserHistory: (userId) => {
-    return request({
-      url: `/assessment/history/${userId}`
-    });
-  },
-
-  /**
-   * 获取特定测评结果的详细信息
+   * 根据ID获取测评结果
    * @param {number} resultId - 结果ID
    * @returns {Promise} - 返回Promise对象
    */
   getResultById: (resultId) => {
     return request({
-      url: `/assessment/result/${resultId}`
+      cloudFunction: 'assessment',
+      action: 'getResultById',
+      data: { id: resultId }
+    });
+  },
+
+  /**
+   * 提交测评结果
+   * @param {Object} resultData - 测评结果数据
+   * @returns {Promise} - 返回Promise对象
+   */
+  submitResult: (resultData) => {
+    return request({
+      cloudFunction: 'assessment',
+      action: 'submitResult',
+      data: resultData
     });
   }
 };
@@ -153,11 +235,24 @@ const assessmentApi = {
  * 用户相关API
  */
 const userApi = {
-  // 这里可以添加用户相关的API调用
+  /**
+   * 获取用户信息
+   * @param {number} userId - 用户ID
+   * @returns {Promise} - 返回Promise对象
+   */
+  getUserInfo: (userId) => {
+    return request({
+      cloudFunction: 'user',
+      action: 'getUserInfo',
+      data: { userId }
+    });
+  }
 };
 
 module.exports = {
   request,
+  auth: authApi,
+  healthData: healthDataApi,
   ai: aiApi,
   assessment: assessmentApi,
   user: userApi

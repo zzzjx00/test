@@ -1,0 +1,15 @@
+com\mentalhealth\entity\Answer.class
+com\mentalhealth\entity\Assessment.class
+com\mentalhealth\entity\Question.class
+com\mentalhealth\MentalHealthApplication.class
+com\mentalhealth\entity\User.class
+com\mentalhealth\repository\UserRepository.class
+com\mentalhealth\entity\Task.class
+com\mentalhealth\entity\Message.class
+com\mentalhealth\repository\AssessmentRepository.class
+com\mentalhealth\entity\AssessmentResult.class
+com\mentalhealth\repository\ChatRepository.class
+com\mentalhealth\entity\Option.class
+com\mentalhealth\repository\TaskRepository.class
+com\mentalhealth\entity\Chat.class
+com\mentalhealth\repository\AssessmentResultRepository.class

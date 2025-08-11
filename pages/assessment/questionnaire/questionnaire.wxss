@@ -1,4 +1,251 @@
 /* pages/assessment/questionnaire/questionnaire.wxss */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.container {
+  padding: 30rpx;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+}
+
+.loading-spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid #f3f3f3;
+  border-top: 6rpx solid #6C5CE7;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: 20rpx;
+  color: #666;
+  font-size: 28rpx;
+}
+
+/* 测评说明样式 */
+.instructions {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  animation: fadeIn 0.5s ease-out;
+}
+
+.instruction-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+
+.instruction-content {
+  font-size: 32rpx;
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 30rpx;
+}
+
+.instruction-detail {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 40rpx;
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  border-radius: 8rpx;
+}
+
+.start-btn {
+  background-color: #6C5CE7;
+  color: #fff;
+  font-size: 32rpx;
+  padding: 20rpx 0;
+  border-radius: 40rpx;
+  width: 80%;
+  margin: 0 auto;
+  font-weight: bold;
+  animation: pulse 1.5s infinite;
+}
+
+/* 问卷内容样式 */
+.questionnaire-content {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.progress-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+  background-color: #fff;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.progress-container progress {
+  flex: 1;
+}
+
+.progress-text {
+  margin-left: 20rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.question-container {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.question-number {
+  font-size: 28rpx;
+  color: #6C5CE7;
+  margin-bottom: 20rpx;
+  font-weight: bold;
+}
+
+.question-text {
+  font-size: 34rpx;
+  color: #333;
+  line-height: 1.5;
+  margin-bottom: 40rpx;
+  font-weight: 500;
+}
+
+.options-container {
+  margin-bottom: 30rpx;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 20rpx;
+  margin-bottom: 20rpx;
+  border-radius: 12rpx;
+  background-color: #f8f9fa;
+  border: 2rpx solid #e9ecef;
+  transition: all 0.3s ease;
+  animation: slideIn 0.3s ease-out;
+}
+
+.option-item.selected {
+  background-color: #e9d8fd;
+  border-color: #6C5CE7;
+}
+
+.option-radio {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 2rpx solid #adb5bd;
+  margin-right: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.option-item.selected .option-radio {
+  border-color: #6C5CE7;
+}
+
+.radio-inner {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background-color: #6C5CE7;
+}
+
+.option-text {
+  font-size: 30rpx;
+  color: #444;
+  flex: 1;
+}
+
+.option-item.selected .option-text {
+  color: #333;
+  font-weight: 500;
+}
+
+/* 导航按钮样式 */
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+}
+
+.btn-secondary, .btn-primary {
+  width: 48%;
+  padding: 20rpx 0;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.btn-secondary {
+  background-color: #e9ecef;
+  color: #495057;
+}
+
+.btn-primary {
+  background-color: #6C5CE7;
+  color: #fff;
+}
+
+.btn-secondary[disabled], .btn-primary[disabled] {
+  opacity: 0.5;
+}
+
+/* 底部工具栏样式 */
+.toolbar {
+  display: flex;
+  justify-content: space-around;
+  background-color: #fff;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.tool-btn {
+  background-color: transparent;
+  color: #6C5CE7;
+  font-size: 26rpx;
+  padding: 10rpx 20rpx;
+  line-height: 1.2;
+  border: 1rpx solid #6C5CE7;
+  border-radius: 30rpx;
+}
 
 .container {
   padding: 32rpx;
@@ -88,33 +335,166 @@ progress {
   margin-top: 10rpx;
 }
 
-/* 测评说明 */
-.assessment-instructions {
-  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
-  padding: 30rpx;
-  border-radius: 20rpx;
-  margin-bottom: 40rpx;
-  font-size: 28rpx;
-  color: #4a5568;
-  line-height: 1.6;
-  box-shadow: 
-    0 8rpx 32rpx rgba(0, 0, 0, 0.08),
-    0 2rpx 8rpx rgba(0, 0, 0, 0.04);
-  border: 1rpx solid rgba(255, 255, 255, 0.8);
+/* 测评说明页面 */
+.instructions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  text-align: center;
   position: relative;
-  backdrop-filter: blur(10rpx);
+  z-index: 1;
 }
 
-.assessment-instructions::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3rpx;
-  background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
-  border-radius: 20rpx 20rpx 0 0;
-  opacity: 0.6;
+.instruction-title {
+  font-size: 48rpx;
+  font-weight: 800;
+  margin-bottom: 30rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.instruction-content {
+  font-size: 32rpx;
+  color: #4a5568;
+  margin-bottom: 20rpx;
+  line-height: 1.6;
+}
+
+.instruction-detail {
+  font-size: 28rpx;
+  color: #718096;
+  margin-bottom: 60rpx;
+  line-height: 1.5;
+  padding: 0 40rpx;
+}
+
+.start-btn {
+  width: 300rpx;
+  height: 88rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  color: white;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  box-shadow: 
+    0 8rpx 24rpx rgba(102, 126, 234, 0.3),
+    0 4rpx 12rpx rgba(118, 75, 162, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.start-btn:active {
+  transform: translateY(2rpx) scale(0.98);
+}
+
+/* 测评内容 */
+.questionnaire-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+/* 选项单选按钮样式 */
+.option-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 30rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(145deg, #f7fafc, #edf2f7);
+  margin-bottom: 16rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 4rpx 16rpx rgba(0, 0, 0, 0.06),
+    inset 0 2rpx 4rpx rgba(255, 255, 255, 0.8);
+}
+
+.option-radio {
+  width: 40rpx;
+  height: 40rpx;
+  border: 3rpx solid #cbd5e0;
+  border-radius: 50%;
+  margin-right: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.radio-inner {
+  width: 20rpx;
+  height: 20rpx;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 50%;
+  transform: scale(0);
+  animation: radioSelect 0.3s ease forwards;
+}
+
+@keyframes radioSelect {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.option-item.selected {
+  background: linear-gradient(145deg, #e6f7ff, #d6f0ff);
+  border-color: #667eea;
+  box-shadow: 
+    0 0 0 2rpx rgba(102, 126, 234, 0.2),
+    0 8rpx 24rpx rgba(102, 126, 234, 0.1);
+}
+
+.option-item.selected .option-radio {
+  border-color: #667eea;
+  background: linear-gradient(145deg, #e6f7ff, #d6f0ff);
+}
+
+/* 底部工具栏 */
+.toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 20rpx;
+  margin-top: 30rpx;
+  padding: 20rpx 0;
+}
+
+.tool-btn {
+  padding: 16rpx 32rpx;
+  font-size: 24rpx;
+  color: #718096;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 20rpx;
+  border: 1rpx solid rgba(203, 213, 224, 0.6);
+  backdrop-filter: blur(10rpx);
+  transition: all 0.3s ease;
+}
+
+.tool-btn:active {
+  background: rgba(102, 126, 234, 0.1);
+  color: #667eea;
+}
+
+/* 按钮样式更新 */
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  color: white;
+  box-shadow: 
+    0 8rpx 24rpx rgba(102, 126, 234, 0.3),
+    0 4rpx 12rpx rgba(118, 75, 162, 0.2);
+}
+
+.btn-secondary {
+  background: linear-gradient(145deg, #f7fafc, #edf2f7);
+  color: #4a5568;
+  box-shadow: 
+    0 4rpx 16rpx rgba(0, 0, 0, 0.06),
+    inset 0 2rpx 4rpx rgba(255, 255, 255, 0.8);
 }
 
 /* 问题样式 */

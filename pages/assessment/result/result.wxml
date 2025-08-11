@@ -15,17 +15,18 @@
 
     <!-- 结果卡片 -->
     <view class="result-card">
-      <view class="result-level {{result.level === '正常范围' || result.level === '良好生活质量' ? 'normal' : (result.level === '轻度抑郁' || result.level === '轻度焦虑' || result.level === '中等生活质量' ? 'warning' : 'danger')}}">
-        {{result.level}}
+      <view class="result-level {{result.result === '正常' || result.result === '生活质量优秀' ? 'normal' : (result.result === '轻度抑郁' || result.result === '轻度焦虑' || result.result === '生活质量一般' ? 'warning' : 'danger')}}">
+        {{result.result || result.level}}
       </view>
       
       <view class="result-score">
         <text class="score-label">得分:</text>
-        <text class="score-value">{{result.score}}/{{result.maxScore}}</text>
+        <text class="score-value">{{result.totalScore || result.score}}</text>
+        <text class="score-max" wx:if="{{result.maxScore}}">/{{result.maxScore}}</text>
       </view>
       
       <view class="result-description">
-        {{result.description}}
+        {{result.suggestions || result.description}}
       </view>
 
       <!-- 领域得分 (仅WHOQOL-BREF) -->
@@ -69,6 +70,14 @@
           </view>
         </view>
       </view>
+    </view>
+
+    <!-- 改善建议 -->
+    <view class="suggestion-section">
+      <button class="btn-suggestion" bindtap="getImprovement">
+        <text class="suggestion-icon">💡</text>
+        <text>获取改善建议</text>
+      </button>
     </view>
 
     <!-- 操作按钮 -->
